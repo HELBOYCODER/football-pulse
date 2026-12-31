@@ -81,6 +81,14 @@
     document.getElementById('report').textContent = JSON.stringify(out, null, 1);
   }
   frames.forEach((f) => f.addEventListener('load', () => {
+    try {
+      const d = f.contentDocument;
+      if (d && d.head) {
+        const st = d.createElement('style');
+        st.textContent = 'html{scrollbar-width:none!important}html::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}';
+        d.head.appendChild(st);
+      }
+    } catch (e) {}
     setTimeout(measure, 2600);
     setTimeout(measure, 4500);
   }));
