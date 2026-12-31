@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>فوتبال پالس | پیش‌بینی و آنالیز فوتبال</title>
+  <meta name="description" content="فوتبال پالس — پیش‌بینی شفاف و آماری بازی‌های لیگ‌های بزرگ اروپا با مدل ۶۰/۴۰ ترکیب مدل آماری و ضریب بازار، میکس هوشمند و کارنامهٔ واقعی روزانه. داده از ESPN.">
+  <meta name="theme-color" content="#05080f">
+  <meta name="color-scheme" content="dark light">
+
+  <!-- PWA / iOS home-screen -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="فوتبال پالس">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوا</a>
+
+  <!-- top bar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./" aria-label="فوتبال پالس">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="url(#bpGrad)" stroke-width="3"/>
+            <path d="M8 26h8l4-9 5 16 4-11 3 4h8" stroke="url(#bpGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="bpGrad" x1="6" y1="8" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#34d399"/><stop offset="1" stop-color="#fbbf24"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>فوتبال پالس</strong>
+          <small>Football&nbsp;Pulse</small>
+        </span>
+      </a>
+
+      <div class="top-actions">
+        <span class="live-pill" id="updatedPill" title="داده‌ها هر ۲ ساعت به‌صورت خودکار از ESPN به‌روز می‌شوند">
+          <i class="dot"></i>
+          <span id="updatedText">در حال بارگذاری…</span>
+        </span>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">
+          <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <!-- skeleton shown until data loads -->
+    <div id="boot" class="boot">
+      <div class="skeleton sk-hero"></div>
+      <div class="skeleton-row">
+        <div class="skeleton sk-card"></div>
+        <div class="skeleton sk-card"></div>
+      </div>
+      <div class="skeleton sk-list"></div>
+    </div>
+
+    <div id="app" hidden>
+      <!-- HERO -->
+      <section id="hero" class="hero" aria-live="polite"></section>
+
+      <!-- YESTERDAY RECORD -->
+      <section id="recordSection" class="section" hidden>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">کارنامهٔ دیروز</h2>
+            <p class="section-sub" id="recordSub"></p>
+          </div>
+          <span class="sci-badge">اندازه‌گیری‌شده از نتایج نهایی ESPN</span>
+        </div>
+        <div class="record-grid" id="recordGrid"></div>
+        <div class="record-strip" id="recordStrip"></div>
+      </section>
+
+      <!-- SMART MIX -->
+      <section id="mixSection" class="section" hidden>
+        <div class="panel mix-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="section-title">میکس پیشنهادی هوشمند</h2>
+              <p class="section-sub" id="mixSub"></p>
+            </div>
+            <div class="combined-pill" id="mixCombined"></div>
+          </div>
+          <ol class="mix-list" id="mixList"></ol>
+          <p class="fine-print" id="mixFine"></p>
+        </div>
+      </section>
+
+      <!-- MIX BUILDER -->
+      <section id="builderSection" class="section" hidden>
+        <div class="panel builder-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="section-title">سازندهٔ میکس تعاملی</h2>
+              <p class="section-sub">خودت بازی‌ها را انتخاب کن تا احتمال ترکیبی (حاصل‌ضرب احتمال پاها) را ببینی — حداکثر ۳ پا از ۳ بازی جدا.</p>
+            </div>
+            <button class="ghost-btn" id="builderClear" type="button" hidden>پاک کردن انتخاب‌ها</button>
+          </div>
+          <div class="builder-result" id="builderResult"></div>
+          <div class="builder-grid" id="builderGrid"></div>
+        </div>
+      </section>
+
+      <!-- MATCHES BY DAY -->
+      <section id="daysSection" class="section" hidden>
+        <div class="section-head days-head">
+          <div>
+            <h2 class="section-title">بازی‌ها و پیش‌بینی‌ها</h2>
+            <p class="section-sub">از امروز تا ۵ روز آینده • هر بازی فقط یک پیش‌بینی اصلی</p>
+          </div>
+        </div>
+        <div class="league-filter" id="leagueFilter" role="tablist" aria-label="فیلتر لیگ"></div>
+        <div class="day-tabs" id="dayTabs" role="tablist" aria-label="روزها"></div>
+        <div class="match-list" id="matchList"></div>
+      </section>
+
+      <!-- METHOD -->
+      <section class="section">
+        <details class="panel method-panel">
+          <summary>
+            <span class="method-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z"/><path d="M3 12.5 12 17l9-4.5M3 17 12 21.5 21 17"/></svg>
+            </span>
+            <span>
+              <strong>روش کار مدل و قوانین طلایی</strong>
+              <small>شفاف، بدون عدد جعلی — همه‌چیز قابل بررسی است</small>
+            </span>
+            <span class="chev" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="method-body">
+            <ol class="rules">
+              <li><b>مدل آماری:</b> از آمار رسمی جدول ESPN (گل زده، گل خورده، امتیاز، رتبه) قدرت حمله/دفاع هر تیم با «کوچک‌سازی به میانگین لیگ» محاسبه و سپس با توزیع پواسون به احتمال برد/تساوی/برد مهمان، بالای/زیر ۲٫۵ گل و گل هر دو تیم تبدیل می‌شود. فرم پنج بازی اخیر و مزیت میزبان هم اعمال می‌شود.</li>
+              <li><b>ترکیب با بازار:</b> هر جا ESPN ضریب ۱X۲ (DraftKings) دارد، احتمال نهایی = ۶۰٪ مدل آماری + ۴۰٪ احتمال ضمنی بازار (چنبره‌زدایی‌شده). اگر ضریبی موجود نباشد، همان‌جا با برچسب «فقط مدل آماری» اعلام می‌شود.</li>
+              <li><b>آستانهٔ ۶۵٪:</b> برد مستقیم زیر ۶۵٪ منتشر نمی‌شود؛ خودکار به «برد یا تساوی» (Double Chance) یا اگر آن هم زیر ۵۵٪ بود به امن‌ترین بازار گل تبدیل می‌شود و دلیلش کنار کارت نوشته می‌شود.</li>
+              <li><b>یک پیش‌بینی برای هر بازی:</b> برای هر بازی دقیقاً یک انتخاب اصلی منتشر می‌شود تا پیش‌بینی‌های وابسته روی یک نتیجه ساخته نشود.</li>
+              <li><b>میکس طلایی:</b> حداکثر ۳ پا از ۳ بازی جدا، با بالاترین اطمینان. هدف هر پا ≥۸۲٪ است؛ اگر بازی‌ها به این سقف نرسند، اطمینان واقعی هر پا بدون بزرگ‌نمایی نمایش داده می‌شود و احتمال ترکیبی = حاصل‌ضرب احتمال پاهاست.</li>
+              <li><b>جریمهٔ مهمان ضعیف:</b> تیمی که مهمان است و قدرت گلزنی‌اش زیر میانگین لیگ است، جریمهٔ اضافه می‌خورد. «زیر ۲٫۵ گل» هم فقط وقتی پیشنهاد می‌شود که مدل واقعاً زیر ۵۰٪ برای بالای ۲٫۵ گل ببیند.</li>
+              <li><b>کارنامهٔ واقعی:</b> هر پیش‌بینی پیش از شروع بازی در تاریخچه ذخیره و بعد از پایان بازی با نتیجهٔ نهایی ESPN ارزیابی می‌شود. «پیش‌بینی نتیجه» یعنی برد/تساوی/باختِ نتیجهٔ پیش‌بینی‌شده درست بوده و «پیشنهاد سودده» یعنی انتخاب اصلی برده است. بازی‌های دیروزی که پیش از راه‌اندازی ثبت نشده بودند با آمار پیش از بازی (بدون ضریب بازار) به‌صورت بک‌آزمون محاسبه و با برچسب «بک‌آزمون» مشخص می‌شوند.</li>
+              <li><b>صداقت علمی:</b> این‌ها تحلیل آماری‌اند، نه تضمین. هیچ تبلیغ، لینک شرط‌بندی یا وعدهٔ سود در این سایت نیست.</li>
+            </ol>
+            <p class="fine-print">منابع: <a href="https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard" target="_blank" rel="noopener">ESPN Scoreboard API</a> • <a href="https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings" target="_blank" rel="noopener">ESPN Standings API</a> • لوگوها از <a href="https://a.espncdn.com" target="_blank" rel="noopener">a.espncdn.com</a>. کد به‌روزرسانی هر ۲ ساعت با GitHub Actions اجرا می‌شود.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <div id="errorState" class="panel error-panel" hidden>
+      <h2>داده‌ها بارگذاری نشد</h2>
+      <p>اتصال به فایل <code>data/predictions.json</code> برقرار نشد. کمی بعد دوباره تلاش کن.</p>
+      <button class="cta-btn" onclick="location.reload()" type="button">تلاش دوباره</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="3"/><path d="M8 26h8l4-9 5 16 4-11 3 4h8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>فوتبال پالس — تحلیل آماری فوتبال</span>
+      </div>
+      <p class="disclaimer">
+        ⚠️ داده‌ها تحلیلی و آماری‌اند و <b>تضمینی</b> نیستند؛ منبع دادهٔ زنده <b>ESPN</b> است. بدون تبلیغات و بدون هیچ لینک شرط‌بندی.
+        <span class="footer-meta" id="footerMeta"></span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- MATCH MODAL -->
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-sheet" role="document">
+      <button class="modal-close" type="button" data-close aria-label="بستن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
