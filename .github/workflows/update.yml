@@ -2,9 +2,11 @@ name: Update predictions
 
 on:
   schedule:
-    # Every 2 hours at an off-peak minute (UTC). Off-peak minutes avoid the cron
-    # delays/drops GitHub applies to the top of the hour.
-    - cron: "17 */2 * * *"
+    # Hourly attempt at an off-peak minute (UTC). The gate step below only lets
+    # the pipeline run when the committed data is older than ~100 minutes, so
+    # the effective cadence is every 2 hours while a delayed or dropped cron
+    # slot is simply caught up by the next hourly attempt.
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -32,10 +34,39 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Scheduled runs are hourly; refresh only when the last committed data is
+      # at least 100 minutes old. Manual dispatches and code pushes always run.
+      - name: "Gate: refresh only if data is older than 100 minutes (scheduled runs)"
+        id: gate
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "event=${{ github.event_name }} — running unconditionally"
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          run=$(python3 - <<'PY'
+          import json, sys
+          from datetime import datetime, timezone
+          try:
+              meta = json.load(open("data/predictions.json", encoding="utf-8")).get("meta", {})
+              read_at = datetime.strptime(meta["readAt"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+              age_min = (datetime.now(timezone.utc) - read_at).total_seconds() / 60.0
+              print(f"data age = {age_min:.1f} min", file=sys.stderr)
+              print("true" if age_min >= 100 else "false")
+          except Exception as exc:  # never block an update because of the gate
+              print(f"gate parse error ({exc}) — running anyway", file=sys.stderr)
+              print("true")
+          PY
+          )
+          echo "run=${run}" >> "$GITHUB_OUTPUT"
+          echo "gate: run=${run}"
+
       # Transient upstream failures are retried inside this job; if all attempts
       # fail the script leaves the previous data untouched and the next run
-      # (2 hours later) picks up the slack.
+      # picks up the slack.
       - name: Fetch live data, build predictions and score yesterday (3 attempts)
+        if: steps.gate.outputs.run == 'true'
         id: pipeline
         shell: bash
         run: |
@@ -56,6 +87,7 @@ jobs:
           exit 1
 
       - name: Commit data changes and any new team logos
+        if: steps.gate.outputs.run == 'true'
         shell: bash
         run: |
           set -e
@@ -86,6 +118,8 @@ jobs:
         run: |
           {
             echo "### Update predictions"
+            echo "- trigger: ${{ github.event_name }}"
+            echo "- gate run: ${{ steps.gate.outputs.run }}"
             echo "- attempts: ${{ steps.pipeline.outputs.attempts }}"
             echo "- commit: $(git log -1 --format='%h %s')"
           } >> "$GITHUB_STEP_SUMMARY"

@@ -1,16 +1,16 @@
 name: Monitor site health
 
 # Lightweight watchdog for https://matchpick.us.ci/.
-# Runs ~30 minutes after every data update, right after the Update predictions
-# workflow finishes, and on demand. If any core asset stops returning 200, the
-# data gets stale, or the www HTTPS variant breaks, it opens (or updates) a
-# GitHub Issue labelled "site-alert"; when the site is healthy again the Issue
-# is closed automatically. The job itself always ends green so the owner is
-# never spammed with workflow-failure e-mails — the Issue is the alert.
+# Runs hourly, right after the Update predictions workflow finishes, and on
+# demand. If any core asset stops returning 200, the data gets stale (older
+# than 6h), or the www HTTPS variant breaks, it opens (or updates) a GitHub
+# Issue labelled "site-alert"; when the site is healthy again the Issue is
+# closed automatically. The job itself always ends green so the owner is never
+# spammed with workflow-failure e-mails — the Issue is the alert.
 
 on:
   schedule:
-    - cron: "47 */2 * * *"   # 30 min after Update predictions ("17 */2")
+    - cron: "37 * * * *"   # hourly, off-peak minute; workflow_run also checks after every data update
   workflow_dispatch:
   workflow_run:
     workflows: ["Update predictions"]

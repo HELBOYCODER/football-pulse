@@ -7,7 +7,8 @@ Fetches the public site and its core assets, then verifies:
   * every core asset returns HTTP 200 (index, app.js, styles.css, data JSONs,
     og-image.jpg, robots.txt, sitemap.xml, llms.txt, manifest, icons),
   * data/predictions.json is valid JSON and fresh (meta.readAt not older than
-    --max-age-hours, default 5h — the updater runs every 2 hours),
+    --max-age-hours, default 6h — the updater runs ~every 2 hours and hourly
+    attempts catch up a delayed cron slot),
   * data/history.json is valid JSON with entries,
   * the homepage really is the MatchPick page (title text present),
   * https://www.matchpick.us.ci/ answers with a valid TLS certificate.
@@ -127,7 +128,7 @@ def check_once(max_age_hours: float) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--max-age-hours", type=float, default=5.0)
+    ap.add_argument("--max-age-hours", type=float, default=6.0)
     ap.add_argument("--retries", type=int, default=1, help="extra attempts when problems are found")
     ap.add_argument("--delay", type=int, default=30, help="seconds between attempts")
     ap.add_argument("--json", dest="json_path", help="write the result as JSON to this path")
