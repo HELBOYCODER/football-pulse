@@ -1,0 +1,103 @@
+name: Monitor site health
+
+# Lightweight watchdog for https://matchpick.us.ci/.
+# Runs ~30 minutes after every data update, right after the Update predictions
+# workflow finishes, and on demand. If any core asset stops returning 200, the
+# data gets stale, or the www HTTPS variant breaks, it opens (or updates) a
+# GitHub Issue labelled "site-alert"; when the site is healthy again the Issue
+# is closed automatically. The job itself always ends green so the owner is
+# never spammed with workflow-failure e-mails — the Issue is the alert.
+
+on:
+  schedule:
+    - cron: "47 */2 * * *"   # 30 min after Update predictions ("17 */2")
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Update predictions"]
+    types: [completed]
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: monitor-site
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run health check (3 retries to let a fresh Pages deploy settle)
+        id: check
+        shell: bash
+        run: |
+          set +e
+          python3 scripts/check_site.py --retries 3 --delay 30 --json monitor-result.json
+          rc=$?
+          if [ "$rc" -eq 0 ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+          exit 0
+
+      - name: Report result (Issue on failure, auto-close on recovery)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -e
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open("monitor-result.json", encoding="utf-8"))
+          print("### Site health check — " + ("✅ healthy" if r["ok"] else "❌ problems found"))
+          print(f"- checked at {r['checkedAt']} (attempt {r.get('attempt')})")
+          print(f"- trigger: {__import__('os').environ.get('GITHUB_EVENT_NAME', '')}")
+          for k, v in r["details"].items():
+              print(f"- `{k}`: {v}")
+          for p in r["problems"]:
+              print(f"- ❌ {p}")
+          PY
+
+          if [ "${{ steps.check.outputs.ok }}" = "true" ]; then
+            nums=$(gh issue list --label site-alert --state open --json number --jq '.[].number' 2>/dev/null || true)
+            for n in $nums; do
+              gh issue comment "$n" --body "✅ چک خودکار: سایت دوباره سالم شد (همهٔ دارایی‌ها ۲۰۰ و داده تازه‌اند). [لاگ ران]($RUN_URL)"
+              gh issue close "$n" --reason completed
+            done
+            echo "Site healthy — nothing to report."
+            exit 0
+          fi
+
+          echo "::warning::Site health check found problems — opening/updating the site-alert Issue."
+          gh label create site-alert --color b60205 --description "Auto alert from the Monitor site health workflow" --force >/dev/null 2>&1 || true
+
+          body=$(python3 - <<'PY'
+          import json, os
+          r = json.load(open("monitor-result.json", encoding="utf-8"))
+          lines = ["چک خودکار سلامت سایت **مشکل** پیدا کرد:", ""]
+          lines += [f"- {p}" for p in r["problems"]]
+          lines += [
+              "",
+              f"زمان چک: {r['checkedAt']} (تلاش {r.get('attempt')})",
+              f"لاگ کامل: {os.environ.get('RUN_URL', '')}",
+              "",
+              "این Issue با اولین چک سالم بودن سایت خودکار بسته می‌شود.",
+          ]
+          print("\n".join(lines))
+          PY
+          )
+
+          existing=$(gh issue list --label site-alert --state open --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "🚨 Site health check failed — $(date -u +'%Y-%m-%d %H:%M UTC')" --label site-alert --body "$body"
+          fi

@@ -2,8 +2,9 @@ name: Update predictions
 
 on:
   schedule:
-    # every 2 hours (UTC) — keeps data/predictions.json and data/history.json fresh for free
-    - cron: "0 */2 * * *"
+    # Every 2 hours at an off-peak minute (UTC). Off-peak minutes avoid the cron
+    # delays/drops GitHub applies to the top of the hour.
+    - cron: "17 */2 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -31,17 +32,60 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch ESPN data, build predictions and score yesterday
-        run: python3 scripts/update_predictions.py
-
-      - name: Commit data changes
+      # Transient upstream failures are retried inside this job; if all attempts
+      # fail the script leaves the previous data untouched and the next run
+      # (2 hours later) picks up the slack.
+      - name: Fetch live data, build predictions and score yesterday (3 attempts)
+        id: pipeline
+        shell: bash
         run: |
+          set +e
+          for attempt in 1 2 3; do
+            echo "::group::pipeline attempt ${attempt}"
+            python3 scripts/update_predictions.py
+            rc=$?
+            echo "::endgroup::"
+            if [ "$rc" -eq 0 ]; then
+              echo "attempts=${attempt}" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "attempt ${attempt} failed (exit ${rc})"
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 20)); fi
+          done
+          echo "attempts=3" >> "$GITHUB_OUTPUT"
+          exit 1
+
+      - name: Commit data changes and any new team logos
+        shell: bash
+        run: |
+          set -e
           git config user.name "football-pulse-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/predictions.json data/history.json
+          if [ -d icons/teams ]; then git add icons/teams; fi
           if git diff --cached --quiet; then
             echo "No data changes to commit."
-          else
-            git commit -m "chore(data): auto-update $(date -u +'%Y-%m-%d %H:%M UTC')"
-            git push
+            exit 0
           fi
+          git commit -m "chore(data): auto-update $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for attempt in 1 2 3; do
+            # main may have moved while this job ran: rebase our data commit before pushing
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed data commit."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "::error::could not push the data commit after 3 attempts"
+          exit 1
+
+      - name: Summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### Update predictions"
+            echo "- attempts: ${{ steps.pipeline.outputs.attempts }}"
+            echo "- commit: $(git log -1 --format='%h %s')"
+          } >> "$GITHUB_STEP_SUMMARY"
