@@ -50,7 +50,7 @@
     const theme = saved === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#eef2f8' : '#05080f');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f3efe8' : '#111518');
   }
 
   function toggleTheme() {
@@ -59,7 +59,7 @@
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('fp-theme', next);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'light' ? '#eef2f8' : '#05080f');
+    if (meta) meta.setAttribute('content', next === 'light' ? '#f3efe8' : '#111518');
   }
 
   /* ---------------------------------------------------------------- toast -- */
@@ -83,7 +83,7 @@
             <span class="eyebrow"><span class="pulse-dot"></span> پیش‌بینی زنده</span>
             <span class="hero-day">${esc(d.meta.todayWeekday)} ${esc(d.meta.todayFa)}</span>
           </div>
-          <div class="hero-pick">
+          <div class="hero-pick hero-pick-empty">
             <div class="hero-pick-label">فعلاً بازی بزرگی نیست</div>
             <div class="hero-league">تا ${fa(d.meta.windowDays)} روز آینده در لیگ‌های اصلی بازی‌ای ثبت نشده است. به‌محض رسیدن بازی‌ها، این صفحه خودکار به‌روز می‌شود.</div>
           </div>
@@ -108,25 +108,22 @@
           <span class="hero-day">${esc(day.label)} • ${esc(day.dateFa)} • ${esc(m.time)} تهران</span>
         </div>
 
-        <div class="hero-teams" style="margin-top:16px">
+        <div class="hero-teams">
           <span class="hero-team"><img src="${esc(m.home.logo)}" alt="${esc(m.home.name)}" loading="eager"><span>${esc(m.home.name)}</span></span>
           <span class="hero-vs">–</span>
           <span class="hero-team"><img src="${esc(m.away.logo)}" alt="${esc(m.away.name)}" loading="eager"><span>${esc(m.away.name)}</span></span>
         </div>
 
         <div class="hero-body">
-          <div>
-            <div class="hero-pick">
-              <div class="hero-pick-label">${esc(p.label)}</div>
-              <div class="hero-league">${esc(m.leagueFa)} • نتیجهٔ پیش‌بینی‌شده ${fa(m.score.home)} – ${fa(m.score.away)} • ${p.converted ? 'تبدیل‌شده طبق قاعدهٔ ۶۵٪' : 'برد مستقیم بالای ۶۵٪'}</div>
-            </div>
+          <div class="hero-pick">
+            <div class="hero-pick-label">${esc(p.label)}</div>
           </div>
           <div class="conf-ring" aria-label="اطمینان ${fa(p.confidence)} درصد">
             <svg viewBox="0 0 100 100" aria-hidden="true">
               <defs>
                 <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#34d399"/>
-                  <stop offset="100%" stop-color="#fbbf24"/>
+                  <stop offset="0%" stop-color="#FF7A18"/>
+                  <stop offset="100%" stop-color="#FFB347"/>
                 </linearGradient>
               </defs>
               <circle class="ring-bg" cx="50" cy="50" r="42"/>
@@ -134,6 +131,7 @@
             </svg>
             <div class="ring-text"><strong>${fa(p.confidence)}٪</strong><small>اطمینان</small></div>
           </div>
+          <div class="hero-league">${esc(m.leagueFa)} • نتیجهٔ پیش‌بینی‌شده ${fa(m.score.home)} – ${fa(m.score.away)} • ${p.converted ? 'تبدیل‌شده طبق قاعدهٔ ۶۵٪' : 'برد مستقیم بالای ۶۵٪'}</div>
         </div>
 
         <div class="hero-chips">
@@ -586,8 +584,10 @@
   function renderMeta() {
     const d = state.data;
     const [datePart, timePart] = (d.meta.readAtTehran || '').split(' ');
-    $('#updatedText').textContent = `آخرین به‌روزرسانی: ${fa(timePart || '')} به وقت تهران`;
-    $('#updatedPill').title = `آخرین تولید داده: ${d.meta.readAt} UTC — به‌روزرسانی خودکار هر ۲ ساعت با GitHub Actions`;
+    const timeFa = fa(timePart || '');
+    const pill = $('#updatedPill');
+    pill.innerHTML = `<i class="dot"></i><span class="upd-full" id="updatedText">آخرین به‌روزرسانی: ${timeFa} به وقت تهران</span><span class="upd-short">به‌روزرسانی ${timeFa} تهران</span>`;
+    pill.title = `آخرین تولید داده: ${d.meta.readAt} UTC — به‌روزرسانی خودکار هر ۲ ساعت با GitHub Actions`;
     $('#footerMeta').textContent =
       `آخرین به‌روزرسانی داده: ${fa(d.meta.todayWeekday)} ${fa(d.meta.todayFa)}، ساعت ${fa(timePart || '')} تهران • ${fa(d.total)} بازی در ${fa(d.days.length)} روز • نسخهٔ مدل ${fa(d.meta.modelVersion)} • تولید خودکار با GitHub Actions (بدون دخالت دستی).`;
   }

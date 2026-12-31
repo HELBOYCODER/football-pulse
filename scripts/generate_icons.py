@@ -12,18 +12,18 @@ ICONS.mkdir(exist_ok=True)
 SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <radialGradient id="bg" cx="78%" cy="12%" r="95%">
-      <stop offset="0%" stop-color="#123b33"/>
-      <stop offset="55%" stop-color="#0a1626"/>
-      <stop offset="100%" stop-color="#05080f"/>
+      <stop offset="0%" stop-color="#3a1c0c"/>
+      <stop offset="55%" stop-color="#181d21"/>
+      <stop offset="100%" stop-color="#111518"/>
     </radialGradient>
     <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#34d399"/>
-      <stop offset="100%" stop-color="#fbbf24"/>
+      <stop offset="0%" stop-color="#FF7A18"/>
+      <stop offset="100%" stop-color="#FFB347"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
   <circle cx="256" cy="256" r="176" fill="none" stroke="url(#pulse)" stroke-width="26"/>
-  <path d="M118 272h70l34-84 52 168 38-104 26 46h62" fill="none" stroke="#eafff6" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 272h70l34-84 52 168 38-104 26 46h62" fill="none" stroke="#f4f1ec" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 """
 
@@ -33,11 +33,11 @@ def lerp(a, b, t):
 
 
 def radial_bg(size):
-    img = Image.new("RGB", (size, size), (5, 8, 15))
+    img = Image.new("RGB", (size, size), (17, 21, 24))
     px = img.load()
     cx, cy = size * 0.78, size * 0.12
     maxd = math.hypot(size * 0.95, size * 0.95)
-    c0, c1, c2 = (18, 59, 51), (10, 22, 38), (5, 8, 15)
+    c0, c1, c2 = (58, 28, 12), (24, 29, 33), (17, 21, 24)
     for y in range(size):
         for x in range(size):
             t = min(1.0, math.hypot(x - cx, y - cy) / maxd)
@@ -72,7 +72,7 @@ def make_icon(size: int, path: Path):
         a0 = -90 + 360 * i / steps
         a1 = -90 + 360 * (i + 1) / steps + 1
         t = i / (steps - 1)
-        col = lerp((52, 211, 153), (251, 191, 36), t)
+        col = lerp((255, 122, 24), (255, 179, 71), t)
         rd.arc((cx - R, cy - R, cx + R, cy + R), a0, a1, fill=col + (255,), width=W)
 
     # pulse polyline (white)
@@ -82,9 +82,9 @@ def make_icon(size: int, path: Path):
     pulse = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     pd = ImageDraw.Draw(pulse)
     lw = int(S * 0.051)
-    pd.line(pts, fill=(234, 255, 246, 255), width=lw, joint="curve")
+    pd.line(pts, fill=(244, 241, 236, 255), width=lw, joint="curve")
     for x, y in pts:
-        pd.ellipse((x - lw / 2, y - lw / 2, x + lw / 2, y + lw / 2), fill=(234, 255, 246, 255))
+        pd.ellipse((x - lw / 2, y - lw / 2, x + lw / 2, y + lw / 2), fill=(244, 241, 236, 255))
 
     img = Image.alpha_composite(img, ring)
     img = Image.alpha_composite(img, pulse)
