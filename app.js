@@ -134,6 +134,11 @@
     if (!zone) return;
     const member = !!state.gate.member;
     zone.classList.toggle('is-locked', !member);
+    const gatedBody = $('#gatedBody');
+    if (gatedBody) {
+      if (member) { gatedBody.removeAttribute('inert'); gatedBody.removeAttribute('aria-hidden'); }
+      else { gatedBody.setAttribute('inert', ''); gatedBody.setAttribute('aria-hidden', 'true'); }
+    }
     const overlay = $('#gateOverlay');
     if (overlay) overlay.hidden = member;
     const bar = $('#gateMemberBar');
