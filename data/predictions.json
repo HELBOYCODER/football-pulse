@@ -1,14 +1,14 @@
 {
  "meta": {
-  "readAt": "2026-12-31T15:13:01Z",
-  "readAtTehran": "2026-12-31 18:43",
+  "readAt": "2026-12-31T15:14:25Z",
+  "readAtTehran": "2026-12-31 18:44",
   "todayKey": "2026-12-31",
   "todayFa": "۱۰ دی",
   "todayWeekday": "پنجشنبه",
   "modelVersion": "1.0",
   "source": "ESPN public API (scoreboard + standings) • logos: a.espncdn.com",
-  "newLive": 47,
-  "backtested": 7,
+  "newLive": 0,
+  "backtested": 0,
   "fetchErrors": [],
   "windowDays": 5
  },
