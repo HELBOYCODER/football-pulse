@@ -7,6 +7,7 @@
   const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
   const fa = (v) => String(v ?? '').replace(/[0-9]/g, (d) => FA_DIGITS[+d]);
   const pct = (p) => fa(Math.round((Number(p) || 0) * 100)) + '٪';
+  const faDec = (n) => fa(Number(n).toFixed(2).replace(/\.00$/, '')).replace('.', '٫');
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -139,7 +140,7 @@
           <span class="chip">${esc(m.overUnder.pick)} <b>${pct(ouProb)}</b></span>
           <span class="chip">گل هر دو تیم: <b>${esc(m.btts.pick)}</b></span>
           <span class="chip ${m.basis === 'market' ? 'good' : 'warn'}">${m.basis === 'market' ? `مدل ۶۰٪ + بازار ۴۰٪${m.marketProvider ? ' (' + esc(m.marketProvider) + ')' : ''}` : 'فقط مدل آماری'}</span>
-          <span class="chip">انتظار گل مدل: <b>${fa(m.expectedGoals.home)} – ${fa(m.expectedGoals.away)}</b></span>
+          <span class="chip">انتظار گل مدل: <b>${faDec(m.expectedGoals.home)} – ${faDec(m.expectedGoals.away)}</b></span>
         </div>
 
         <div class="hero-actions">
@@ -344,6 +345,7 @@
 
   function renderDayTabs() {
     const d = state.data;
+    $('#daysSection').hidden = !(d.days.length || d.yesterday);
     const tabs = [];
     if (d.yesterday) {
       tabs.push(`<button class="day-tab ${state.activeDay === 'yesterday' ? 'active' : ''}" type="button" role="tab" data-day="yesterday"><b>${esc(d.yesterday.label)}</b><small>${esc(d.yesterday.dateFa)}</small></button>`);
@@ -547,7 +549,7 @@
             <tr><td>گل زده</td><td>${hs.gp ? fa(hs.gf) : '—'}</td><td>${as.gp ? fa(as.gf) : '—'}</td></tr>
             <tr><td>گل خورده</td><td>${hs.gp ? fa(hs.ga) : '—'}</td><td>${as.gp ? fa(as.ga) : '—'}</td></tr>
             <tr><td>فرم ۵ بازی اخیر</td><td dir="ltr">${esc(m.form.home || '—')}</td><td dir="ltr">${esc(m.form.away || '—')}</td></tr>
-            <tr><td>انتظار گل مدل (xG)</td><td>${fa(m.expectedGoals.home)}</td><td>${fa(m.expectedGoals.away)}</td></tr>
+            <tr><td>انتظار گل مدل (xG)</td><td>${faDec(m.expectedGoals.home)}</td><td>${faDec(m.expectedGoals.away)}</td></tr>
           </tbody>
         </table>
 
