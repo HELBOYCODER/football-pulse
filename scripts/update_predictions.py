@@ -25,8 +25,10 @@ What it does on every run:
 from __future__ import annotations
 
 import gzip
+import io
 import json
 import math
+import re
 import sys
 import time
 import urllib.error
@@ -41,6 +43,20 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 HISTORY_FILE = DATA_DIR / "history.json"
 PREDICTIONS_FILE = DATA_DIR / "predictions.json"
+TEAM_LOGO_DIR = ROOT / "icons" / "teams"
+
+# Public-facing strings never mention upstream data brands: only the private
+# pipeline below talks to them. Everything the site ships is generic.
+PUBLIC_DATA_SOURCE = "داده‌های زندهٔ بازی‌ها • مدل آماری ۶۰٪ + شاخص بازار ۴۰٪"
+_TEAM_LOGO_UPSTREAM = "https://a.espncdn.com/i/teamlogos/soccer/500/{team_id}.png"
+_LOGO_URL_RX = re.compile(r"https?://[^\"'\s]*teamlogos/soccer/\d+/(\d+)\.png")
+_BRAND_RULES = [
+    (re.compile(r"ضریب بازار\s*\((?:[^)]*)\)"), "شاخص بازار"),
+    (re.compile(r"ضریب بازار در ESPN موجود نبود", re.I), "شاخص بازار موجود نبود"),
+    (re.compile(r"\bESPN\b", re.I), "داده‌های زندهٔ بازی‌ها"),
+    (re.compile(r"\bespncdn\.com\b", re.I), ""),
+    (re.compile(r"DraftKings", re.I), "شاخص بازار"),
+]
 
 TEHRAN = timezone(timedelta(hours=3, minutes=30))
 MODEL_VERSION = "1.0"
@@ -127,6 +143,83 @@ def day_label(d: date, today: date) -> str:
 
 def pct(p: float) -> str:
     return f"{fa(int(round(p * 100)))}٪"
+
+
+# --------------------------------------------------------------------------- #
+# public-facing sanitising + local team logos
+# --------------------------------------------------------------------------- #
+def local_logo_path(team_id) -> str:
+    tid = str(team_id or "").strip()
+    return f"icons/teams/{tid}.png" if tid else ""
+
+
+def localize_logo_url(value):
+    if not isinstance(value, str):
+        return value
+    value = _LOGO_URL_RX.sub(lambda m: f"icons/teams/{m.group(1)}.png", value)
+    return _LOGO_URL_RX.sub(lambda m: f"icons/teams/{m.group(1)}.png", value)
+
+
+def clean_text(value: str) -> str:
+    out = value
+    for rx, rep in _BRAND_RULES:
+        out = rx.sub(rep, out)
+    return out
+
+
+def ensure_local_logo(team_id) -> str:
+    """Make sure icons/teams/{id}.png exists locally; fetch it once if missing."""
+    tid = str(team_id or "").strip()
+    if not tid:
+        return ""
+    dest = TEAM_LOGO_DIR / f"{tid}.png"
+    if not dest.exists():
+        try:
+            req = urllib.request.Request(
+                _TEAM_LOGO_UPSTREAM.format(team_id=tid),
+                headers={"User-Agent": "FootballPulse-DataBot/1.0 (static site asset loader)"},
+            )
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = resp.read()
+            TEAM_LOGO_DIR.mkdir(parents=True, exist_ok=True)
+            saved = False
+            try:
+                from PIL import Image  # optional: shrink when Pillow is available
+                im = Image.open(io.BytesIO(data)).convert("RGBA")
+                im.thumbnail((128, 128), Image.LANCZOS)
+                im.save(dest, optimize=True)
+                saved = True
+            except Exception:
+                saved = False
+            if not saved:
+                dest.write_bytes(data)
+        except Exception as exc:  # logo is cosmetic; never fail the run for it
+            print(f"  logo fetch failed for team {tid}: {exc}", file=sys.stderr)
+    return local_logo_path(tid)
+
+
+def sanitize_pred(pred):
+    """Strip every upstream brand / link from a stored prediction snapshot."""
+    if not isinstance(pred, dict):
+        return pred
+    pred.pop("link", None)
+    pred.pop("marketProvider", None)
+    for key, id_key in (("homeLogo", "homeId"), ("awayLogo", "awayId")):
+        val = pred.get(key)
+        if isinstance(val, str) and val:
+            pred[key] = localize_logo_url(val)
+        elif pred.get(id_key):
+            pred[key] = local_logo_path(pred[id_key])
+    if isinstance(pred.get("analysis"), str):
+        pred["analysis"] = clean_text(pred["analysis"])
+    return pred
+
+
+def sanitize_history(hist: dict):
+    for entry in (hist.get("entries") or {}).values():
+        if isinstance(entry, dict) and isinstance(entry.get("pred"), dict):
+            sanitize_pred(entry["pred"])
+    return hist
 
 
 # --------------------------------------------------------------------------- #
@@ -249,16 +342,6 @@ def parse_odds(comp: dict):
     return out
 
 
-def event_link(ev: dict) -> str:
-    for l in ev.get("links") or []:
-        rel = l.get("rel") or []
-        if "summary" in rel or (isinstance(rel, str) and "summary" in rel):
-            href = l.get("href")
-            if href:
-                return href
-    return f"https://www.espn.com/soccer/match/_/gameId/{ev.get('id')}"
-
-
 def normalize_event(ev: dict, league_id: str):
     comps = ev.get("competitions") or []
     if not comps:
@@ -272,7 +355,7 @@ def normalize_event(ev: dict, league_id: str):
             "id": str(team.get("id") or ""),
             "name": team.get("displayName") or "",
             "short": team.get("shortDisplayName") or team.get("name") or "",
-            "logo": team.get("logo") or f"https://a.espncdn.com/i/teamlogos/soccer/500/{team.get('id')}.png",
+            "logo": ensure_local_logo(team.get("id")),
             "form": (c.get("form") or "").strip(),
             "score": c.get("score"),
             "winner": bool(c.get("winner")),
@@ -303,7 +386,6 @@ def normalize_event(ev: dict, league_id: str):
         "home": home,
         "away": away,
         "odds": parse_odds(comp),
-        "link": event_link(ev),
     }
 
 
@@ -453,13 +535,12 @@ def make_analysis(home_fa: str, away_fa: str, hp: dict, ap: dict, market: dict,
 
     if market and market.get("moneyline"):
         m = market["moneyline"]
-        provider = market.get("provider") or "بوک‌میکر"
         sentences.append(
-            f"ضریب بازار ({provider}) شانس برد خانگی، تساوی و برد مهمان را {pct(m['home'])}، "
+            f"شاخص بازار شانس برد خانگی، تساوی و برد مهمان را {pct(m['home'])}، "
             f"{pct(m['draw'])} و {pct(m['away'])} می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده."
         )
     else:
-        sentences.append("برای این بازی ضریب بازار در ESPN موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است.")
+        sentences.append("برای این بازی شاخص بازار موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است.")
 
     sentences.append(
         f"انتخاب اصلی مدل: «{pick['label']}» با اطمینان {pct(pick['prob'])}."
@@ -494,8 +575,8 @@ def build_prediction(game: dict, table: dict, avg: float) -> dict:
         "awayName": game["away"]["name"],
         "homeId": game["home"]["id"],
         "awayId": game["away"]["id"],
-        "homeLogo": game["home"]["logo"],
-        "awayLogo": game["away"]["logo"],
+        "homeLogo": game["home"]["logo"] or local_logo_path(game["home"]["id"]),
+        "awayLogo": game["away"]["logo"] or local_logo_path(game["away"]["id"]),
         "title": f"{home_fa} – {away_fa}",
         "pick": {
             "type": pick["type"],
@@ -527,13 +608,11 @@ def build_prediction(game: dict, table: dict, avg: float) -> dict:
             "away": {k: ap[k] for k in ("rank", "pts", "gp", "gf", "ga", "w", "d", "l")},
         },
         "basis": basis,   # "market" (60/40) | "model_only"
-        "marketProvider": market.get("provider"),
         "marketTotalLine": (market.get("total") or {}).get("line"),
         "line": prediction_line(game["leagueFa"], pick, score, final),
         "analysis": make_analysis(home_fa, away_fa, hp, ap, market, pick, final),
         "leagueId": game["leagueId"],
         "leagueFa": game["leagueFa"],
-        "link": game["link"],
     }
     return pred
 
@@ -673,11 +752,9 @@ def display_match(entry: dict) -> dict:
         "form": pred["form"],
         "standings": pred["standings"],
         "basis": pred["basis"],
-        "marketProvider": pred.get("marketProvider"),
         "marketTotalLine": pred.get("marketTotalLine"),
         "line": pred["line"],
         "analysis": pred["analysis"],
-        "link": pred["link"],
         "kind": entry.get("kind", "live"),
         "done": False,
     }
@@ -703,7 +780,6 @@ def display_result(entry: dict) -> dict:
         "basis": pred.get("basis"),
         "analysis": pred.get("analysis"),
         "kind": entry.get("kind", "live"),
-        "link": pred["link"],
     }
 
 
@@ -754,7 +830,7 @@ def main():
                     games[g["id"]] = g
 
     if ok_requests == 0:
-        print("FATAL: no ESPN request succeeded — keeping previous data untouched.", file=sys.stderr)
+        print("FATAL: no upstream data request succeeded — keeping previous data untouched.", file=sys.stderr)
         sys.exit(1)
 
     for g in games.values():
@@ -762,7 +838,7 @@ def main():
         g["dateKey"] = g["dateTehran"].isoformat()
 
     # ----- 3) history bookkeeping -----------------------------------------
-    hist = load_history()
+    hist = sanitize_history(load_history())
     entries: dict = hist["entries"]
 
     # 3a) backtest for yesterday's finished matches we have no entry for
@@ -811,7 +887,7 @@ def main():
         except (TypeError, ValueError):
             continue
         if entry["pred"]["homeId"] != g["home"]["id"]:
-            # ESPN swapped home/away — skip rather than mis-score
+            # upstream swapped home/away — skip rather than mis-score
             continue
         entry["eval"] = evaluate_entry(entry, hg, ag)
 
@@ -884,7 +960,6 @@ def main():
             "prob": m["pick"]["prob"],
             "line": f"{m['title']} • {day['label']} {m['time']}",
             "coins": m["coins"],
-            "link": m["link"],
             "leagueFa": m["leagueFa"],
             "leagueId": m["leagueId"],
         })
@@ -937,7 +1012,7 @@ def main():
             "todayFa": date_fa(today_teh),
             "todayWeekday": weekday_fa(today_teh),
             "modelVersion": MODEL_VERSION,
-            "source": "ESPN public API (scoreboard + standings) • logos: a.espncdn.com",
+            "source": PUBLIC_DATA_SOURCE,
             "newLive": new_live,
             "backtested": backtest_count,
             "fetchErrors": fetch_errors[:20],

@@ -395,7 +395,7 @@
         <div class="hero-chips">
           <span class="chip">${esc(m.overUnder.pick)} <b>${pct(ouProb)}</b></span>
           <span class="chip">گل هر دو تیم: <b>${esc(m.btts.pick)}</b></span>
-          <span class="chip ${m.basis === 'market' ? 'good' : 'warn'}">${m.basis === 'market' ? `مدل ۶۰٪ + بازار ۴۰٪${m.marketProvider ? ' (' + esc(m.marketProvider) + ')' : ''}` : 'فقط مدل آماری'}</span>
+          <span class="chip ${m.basis === 'market' ? 'good' : 'warn'}">${m.basis === 'market' ? 'مدل ۶۰٪ + شاخص بازار ۴۰٪' : 'فقط مدل آماری'}</span>
           <span class="chip">انتظار گل مدل: <b>${faDec(m.expectedGoals.home)} – ${faDec(m.expectedGoals.away)}</b></span>
         </div>
 
@@ -404,7 +404,6 @@
             تحلیل کامل بازی
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <a class="ghost-link" href="${esc(m.link)}" target="_blank" rel="noopener">صفحهٔ بازی در ESPN ↗</a>
         </div>
       </div>`;
   }
@@ -434,7 +433,7 @@
     sec.hidden = false;
     $('#recordSub').textContent =
       `نتایج ${r.label} (${r.dateFa}) • ${fa(r.total)} بازی ارزیابی‌شده` +
-      (r.backtest ? ' • بک‌آزمون با آمار پیش از بازی (ضریب بازار برای بازی‌های تمام‌شده در ESPN نبود)' : ' • از پیش‌بینی‌های ثبت‌شده پیش از شروع بازی');
+      (r.backtest ? ' • بک‌آزمون با آمار پیش از بازی (شاخص بازار برای بازی‌های تمام‌شده موجود نبود)' : ' • از پیش‌بینی‌های ثبت‌شده پیش از شروع بازی');
 
     $('#recordGrid').innerHTML =
       recordCard('پیش‌بینی نتیجه', 'درست (برد/تساوی/باختِ نتیجهٔ پیش‌بینی‌شده)', r.outcome, 0, r.label, r.dateFa) +
@@ -750,11 +749,9 @@
         <div class="basis-note ${m.kind === 'backtest' ? 'model-only' : ''}">
           <b>پایهٔ محاسبه:</b> ${m.kind === 'backtest'
             ? 'بک‌آزمون — این بازی پیش از راه‌اندازی ثبت نشده بود، بنابراین با آمار جدول پیش از این بازی (بدون ضریب بازار) بازسازی و با نتیجهٔ نهایی ارزیابی شد.'
-            : (m.basis === 'market' ? 'ثبت‌شده پیش از شروع بازی با ترکیب ۶۰٪ مدل + ۴۰٪ ضریب بازار.' : 'ثبت‌شده پیش از شروع بازی، فقط با مدل آماری (ضریب بازار موجود نبود).')}
+            : (m.basis === 'market' ? 'ثبت‌شده پیش از شروع بازی با ترکیب ۶۰٪ مدل + ۴۰٪ شاخص بازار.' : 'ثبت‌شده پیش از شروع بازی، فقط با مدل آماری (شاخص بازار موجود نبود).')}
         </div>
-        <div class="modal-actions">
-          <a class="ghost-link" href="${esc(m.link)}" target="_blank" rel="noopener">صفحهٔ بازی در ESPN ↗</a>
-        </div>`;
+      `;
     } else {
       const p = m.pick;
       const cls = confClass(p.confidence);
@@ -790,7 +787,7 @@
           ${probRow('برد ' + m.home.name, m.probs.home, '', mk ? mk.home : null)}
           ${probRow('تساوی', m.probs.draw, 'slate', mk ? mk.draw : null)}
           ${probRow('برد ' + m.away.name, m.probs.away, 'amber', mk ? mk.away : null)}
-          ${mk ? `<div class="prob-legend">خط زرد، احتمال ضمنی بازار (بدون مالیات) است؛ عدد کنار نوار، احتمال نهاییِ ترکیب‌شده.</div>` : `<div class="prob-legend">ضریب بازار در ESPN موجود نبود؛ اعداد خروجی مستقیم مدل آماری‌اند.</div>`}
+          ${mk ? `<div class="prob-legend">خط زرد، احتمال ضمنی بازار (بدون مالیات) است؛ عدد کنار نوار، احتمال نهاییِ ترکیب‌شده.</div>` : `<div class="prob-legend">شاخص بازار موجود نبود؛ اعداد خروجی مستقیم مدل آماری‌اند.</div>`}
         </div>
 
         <div class="prob-block">
@@ -802,7 +799,7 @@
         </div>
 
         <table class="stat-table">
-          <thead><tr><th>آمار فصل (ESPN)</th><th>${esc(m.home.name)}</th><th>${esc(m.away.name)}</th></tr></thead>
+          <thead><tr><th>آمار فصل</th><th>${esc(m.home.name)}</th><th>${esc(m.away.name)}</th></tr></thead>
           <tbody>
             <tr><td>رتبهٔ جدول</td><td>${hs.rank ? fa(hs.rank) : '—'}</td><td>${as.rank ? fa(as.rank) : '—'}</td></tr>
             <tr><td>امتیاز</td><td>${hs.gp ? fa(hs.pts) : '—'}</td><td>${as.gp ? fa(as.pts) : '—'}</td></tr>
@@ -816,13 +813,12 @@
 
         <div class="basis-note ${m.basis === 'market' ? '' : 'model-only'}">
           <b>پایهٔ محاسبه:</b> ${m.basis === 'market'
-            ? `ترکیب ۶۰٪ مدل آماری + ۴۰٪ احتمال ضمنی ضریب بازار${m.marketProvider ? ' (' + esc(m.marketProvider) + ')' : ''}؛ سپس قاعدهٔ آستانهٔ ۶۵٪ اعمال شده است.`
-            : 'برای این بازی ضریب بازار در ESPN موجود نبود؛ پیش‌بینی صادقانه فقط بر پایهٔ مدل آماری است.'}
+            ? 'ترکیب ۶۰٪ مدل آماری + ۴۰٪ احتمال ضمنی شاخص بازار؛ سپس قاعدهٔ آستانهٔ ۶۵٪ اعمال شده است.'
+            : 'برای این بازی شاخص بازار موجود نبود؛ پیش‌بینی صادقانه فقط بر پایهٔ مدل آماری است.'}
           ${p.converted ? ' <b>تبدیل‌شده:</b> برد مستقیم زیر ۶۵٪ بود.' : ''}
         </div>
 
         <div class="modal-actions">
-          <a class="ghost-link" href="${esc(m.link)}" target="_blank" rel="noopener">صفحهٔ بازی در ESPN ↗</a>
           <span class="chip">ثبت‌شده پیش از شروع بازی در تاریخچه</span>
         </div>`;
     }
@@ -855,6 +851,44 @@
     pill.title = `آخرین تولید داده: ${d.meta.readAt} UTC — به‌روزرسانی خودکار هر ۲ ساعت با GitHub Actions`;
     $('#footerMeta').textContent =
       `آخرین به‌روزرسانی داده: ${fa(d.meta.todayWeekday)} ${fa(d.meta.todayFa)}، ساعت ${fa(timePart || '')} تهران • ${fa(d.total)} بازی در ${fa(d.days.length)} روز • نسخهٔ مدل ${fa(d.meta.modelVersion)} • تولید خودکار با GitHub Actions (بدون دخالت دستی).`;
+  }
+
+  /* ------------------------------------------------------------- JSON-LD -- */
+  function injectEventsLd() {
+    const old = document.getElementById('ld-events');
+    if (old) old.remove();
+    const upcoming = allUpcoming().slice(0, 20);
+    if (!upcoming.length) return;
+    const ld = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'بازی‌های پیش‌رو و پیش‌بینی فوتبال پالس',
+      itemListElement: upcoming.map((m, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'SportsEvent',
+          name: m.title,
+          startDate: m.timeISO,
+          eventStatus: 'https://schema.org/EventScheduled',
+          eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+          sport: 'https://schema.org/Soccer',
+          location: { '@type': 'VirtualLocation', url: 'https://matchpick.us.ci/' },
+          competitor: [
+            { '@type': 'SportsTeam', name: m.home.name },
+            { '@type': 'SportsTeam', name: m.away.name },
+          ],
+          description: `${m.leagueFa} — ${m.pick.label} با اطمینان ${fa(m.pick.confidence)}٪`,
+          url: 'https://matchpick.us.ci/',
+          organizer: { '@type': 'Organization', name: 'فوتبال پالس', url: 'https://matchpick.us.ci/' },
+        },
+      })),
+    };
+    const s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.id = 'ld-events';
+    s.textContent = JSON.stringify(ld).replace(/</g, '\\u003c');
+    document.head.appendChild(s);
   }
 
   /* ----------------------------------------------------------------- init -- */
@@ -940,6 +974,7 @@
       $('#boot').hidden = true;
       $('#app').hidden = false;
       renderAll();
+      injectEventsLd();
       initGate();
     } catch (err) {
       console.error(err);

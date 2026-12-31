@@ -6,7 +6,7 @@
   "todayFa": "۱۰ دی",
   "todayWeekday": "پنجشنبه",
   "modelVersion": "1.0",
-  "source": "ESPN public API (scoreboard + standings) • logos: a.espncdn.com",
+  "source": "داده‌های زندهٔ بازی‌ها • مدل آماری ۶۰٪ + شاخص بازار ۴۰٪",
   "newLive": 0,
   "backtested": 0,
   "fetchErrors": [],
@@ -29,18 +29,18 @@
      "timeISO": "2027-01-01T20:00:00Z",
      "dateKey": "2027-01-01",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+      "icons/teams/357.png",
+      "icons/teams/368.png"
      ],
      "home": {
       "id": "357",
       "name": "لیدز یونایتد",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+      "logo": "icons/teams/357.png"
      },
      "away": {
       "id": "368",
       "name": "اورتون",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+      "logo": "icons/teams/368.png"
      },
      "pick": {
       "type": "dc_home",
@@ -111,11 +111,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": "DraftKings",
      "marketTotalLine": 2.5,
      "line": "لیگ برتر انگلیس • برد یا تساوی لیدز یونایتد ۸۳٪ • نتیجه ۱-۰ • زیر ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "لیدز یونایتد با ۳۰ امتیاز از ۱۸ بازی (رتبهٔ ۵، ۲۷ گل زده و ۱۴ خورده) میزبان اورتون (۱۹ امتیاز، رتبهٔ ۱۴) است؛ فرم پنج بازی اخیر: لیدز یونایتد WLWDW و اورتون DLLWL. ضریب بازار (DraftKings) شانس برد خانگی، تساوی و برد مهمان را ۵۲٪، ۲۷٪ و ۲۱٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لیدز یونایتد» با اطمینان ۸۳٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401879182/everton-leeds-united",
+     "analysis": "لیدز یونایتد با ۳۰ امتیاز از ۱۸ بازی (رتبهٔ ۵، ۲۷ گل زده و ۱۴ خورده) میزبان اورتون (۱۹ امتیاز، رتبهٔ ۱۴) است؛ فرم پنج بازی اخیر: لیدز یونایتد WLWDW و اورتون DLLWL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۵۲٪، ۲۷٪ و ۲۱٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لیدز یونایتد» با اطمینان ۸۳٪.",
      "kind": "live",
      "done": false
     }
@@ -136,18 +134,18 @@
      "timeISO": "2027-01-02T11:30:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png"
+      "icons/teams/2925.png",
+      "icons/teams/3263.png"
      ],
      "home": {
       "id": "2925",
       "name": "کالیاری",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png"
+      "logo": "icons/teams/2925.png"
      },
      "away": {
       "id": "3263",
       "name": "جنوا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png"
+      "logo": "icons/teams/3263.png"
      },
      "pick": {
       "type": "dc_home",
@@ -218,11 +216,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": "DraftKings",
      "marketTotalLine": 2.5,
      "line": "سری آ • برد یا تساوی کالیاری ۷۱٪ • نتیجه ۱-۰ • زیر ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "کالیاری با ۱۷ امتیاز از ۱۶ بازی (رتبهٔ ۱۳، ۱۱ گل زده و ۲۲ خورده) میزبان جنوا (۱۷ امتیاز، رتبهٔ ۱۴) است؛ فرم پنج بازی اخیر: کالیاری LDLLL و جنوا LLDLL. ضریب بازار (DraftKings) شانس برد خانگی، تساوی و برد مهمان را ۳۵٪، ۳۲٪ و ۳۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی کالیاری» با اطمینان ۷۱٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401875057/genoa-cagliari",
+     "analysis": "کالیاری با ۱۷ امتیاز از ۱۶ بازی (رتبهٔ ۱۳، ۱۱ گل زده و ۲۲ خورده) میزبان جنوا (۱۷ امتیاز، رتبهٔ ۱۴) است؛ فرم پنج بازی اخیر: کالیاری LDLLL و جنوا LLDLL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۳۵٪، ۳۲٪ و ۳۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی کالیاری» با اطمینان ۷۱٪.",
      "kind": "live",
      "done": false
     },
@@ -235,18 +231,18 @@
      "timeISO": "2027-01-02T12:30:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/360.png"
+      "icons/teams/331.png",
+      "icons/teams/360.png"
      ],
      "home": {
       "id": "331",
       "name": "برایتون",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png"
+      "logo": "icons/teams/331.png"
      },
      "away": {
       "id": "360",
       "name": "منچستریونایتد",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png"
+      "logo": "icons/teams/360.png"
      },
      "pick": {
       "type": "dc_home",
@@ -317,11 +313,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": "DraftKings",
      "marketTotalLine": 3.5,
      "line": "لیگ برتر انگلیس • برد یا تساوی برایتون ۸۳٪ • نتیجه ۲-۰ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "برایتون با ۳۴ امتیاز از ۱۸ بازی (رتبهٔ ۳، ۳۷ گل زده و ۱۲ خورده) میزبان منچستریونایتد (۱۷ امتیاز، رتبهٔ ۱۵) است؛ فرم پنج بازی اخیر: برایتون DWWDW و منچستریونایتد WWLLD. ضریب بازار (DraftKings) شانس برد خانگی، تساوی و برد مهمان را ۵۳٪، ۲۳٪ و ۲۴٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی برایتون» با اطمینان ۸۳٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401878728/manchester-united-brighton-hove-albion",
+     "analysis": "برایتون با ۳۴ امتیاز از ۱۸ بازی (رتبهٔ ۳، ۳۷ گل زده و ۱۲ خورده) میزبان منچستریونایتد (۱۷ امتیاز، رتبهٔ ۱۵) است؛ فرم پنج بازی اخیر: برایتون DWWDW و منچستریونایتد WWLLD. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۵۳٪، ۲۳٪ و ۲۴٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی برایتون» با اطمینان ۸۳٪.",
      "kind": "live",
      "done": false
     },
@@ -334,18 +328,18 @@
      "timeISO": "2027-01-02T13:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png"
+      "icons/teams/101.png",
+      "icons/teams/1068.png"
      ],
      "home": {
       "id": "101",
       "name": "رایو وایکانو",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png"
+      "logo": "icons/teams/101.png"
      },
      "away": {
       "id": "1068",
       "name": "اتلتیکو مادرید",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png"
+      "logo": "icons/teams/1068.png"
      },
      "pick": {
       "type": "dc_away",
@@ -416,11 +410,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": "DraftKings",
      "marketTotalLine": 2.5,
      "line": "لالیگا • برد یا تساوی اتلتیکو مادرید ۷۶٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "رایو وایکانو با ۲۱ امتیاز از ۱۷ بازی (رتبهٔ ۱۱، ۲۱ گل زده و ۳۲ خورده) میزبان اتلتیکو مادرید (۳۸ امتیاز، رتبهٔ ۳) است؛ فرم پنج بازی اخیر: رایو وایکانو WLLWL و اتلتیکو مادرید WWDDL. ضریب بازار (DraftKings) شانس برد خانگی، تساوی و برد مهمان را ۲۰٪، ۲۴٪ و ۵۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی اتلتیکو مادرید» با اطمینان ۷۶٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401882750/atletico-madrid-rayo-vallecano",
+     "analysis": "رایو وایکانو با ۲۱ امتیاز از ۱۷ بازی (رتبهٔ ۱۱، ۲۱ گل زده و ۳۲ خورده) میزبان اتلتیکو مادرید (۳۸ امتیاز، رتبهٔ ۳) است؛ فرم پنج بازی اخیر: رایو وایکانو WLLWL و اتلتیکو مادرید WWDDL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۲۰٪، ۲۴٪ و ۵۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی اتلتیکو مادرید» با اطمینان ۷۶٪.",
      "kind": "live",
      "done": false
     },
@@ -433,18 +425,18 @@
      "timeISO": "2027-01-02T14:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/112.png"
+      "icons/teams/109.png",
+      "icons/teams/112.png"
      ],
      "home": {
       "id": "109",
       "name": "فیورنتینا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png"
+      "logo": "icons/teams/109.png"
      },
      "away": {
       "id": "112",
       "name": "لاتزیو",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png"
+      "logo": "icons/teams/112.png"
      },
      "pick": {
       "type": "dc_away",
@@ -515,11 +507,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "سری آ • برد یا تساوی لاتزیو ۷۸٪ • نتیجه ۱-۲ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "فیورنتینا با ۱۲ امتیاز از ۱۶ بازی (رتبهٔ ۱۷، ۲۱ گل زده و ۳۴ خورده) میزبان لاتزیو (۴۲ امتیاز، رتبهٔ ۱) است؛ فرم پنج بازی اخیر: فیورنتینا LWLWL و لاتزیو WWWDW. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۲۸٪، ۲۵٪ و ۴۷٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لاتزیو» با اطمینان ۷۸٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401875014/lazio-fiorentina",
+     "analysis": "فیورنتینا با ۱۲ امتیاز از ۱۶ بازی (رتبهٔ ۱۷، ۲۱ گل زده و ۳۴ خورده) میزبان لاتزیو (۴۲ امتیاز، رتبهٔ ۱) است؛ فرم پنج بازی اخیر: فیورنتینا LWLWL و لاتزیو WWWDW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۲۸٪، ۲۵٪ و ۴۷٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لاتزیو» با اطمینان ۷۸٪.",
      "kind": "live",
      "done": false
     },
@@ -532,18 +522,18 @@
      "timeISO": "2027-01-02T14:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png"
+      "icons/teams/239.png",
+      "icons/teams/17530.png"
      ],
      "home": {
       "id": "239",
       "name": "تورینو",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png"
+      "logo": "icons/teams/239.png"
      },
      "away": {
       "id": "17530",
       "name": "ونتزیا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png"
+      "logo": "icons/teams/17530.png"
      },
      "pick": {
       "type": "dc_home",
@@ -614,11 +604,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "سری آ • برد یا تساوی تورینو ۷۸٪ • نتیجه ۱-۰ • زیر ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "تورینو با ۱۹ امتیاز از ۱۶ بازی (رتبهٔ ۱۱، ۲۲ گل زده و ۲۵ خورده) میزبان ونتزیا (۱۱ امتیاز، رتبهٔ ۱۹) است؛ فرم پنج بازی اخیر: تورینو WDDLL و ونتزیا LDWDL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۴۲٪، ۲۹٪ و ۲۹٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی تورینو» با اطمینان ۷۸٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401875042/venezia-torino",
+     "analysis": "تورینو با ۱۹ امتیاز از ۱۶ بازی (رتبهٔ ۱۱، ۲۲ گل زده و ۲۵ خورده) میزبان ونتزیا (۱۱ امتیاز، رتبهٔ ۱۹) است؛ فرم پنج بازی اخیر: تورینو WDDLL و ونتزیا LDWDL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۴۲٪، ۲۹٪ و ۲۹٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی تورینو» با اطمینان ۷۸٪.",
      "kind": "live",
      "done": false
     },
@@ -631,18 +619,18 @@
      "timeISO": "2027-01-02T15:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
+      "icons/teams/359.png",
+      "icons/teams/373.png"
      ],
      "home": {
       "id": "359",
       "name": "آرسنال",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png"
+      "logo": "icons/teams/359.png"
      },
      "away": {
       "id": "373",
       "name": "ایپسویچ تاون",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
+      "logo": "icons/teams/373.png"
      },
      "pick": {
       "type": "home",
@@ -713,11 +701,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 3.5,
      "line": "لیگ برتر انگلیس • برد آرسنال ۷۸٪ • نتیجه ۲-۰ • بالای ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "آرسنال با ۴۱ امتیاز از ۱۸ بازی (رتبهٔ ۱، ۳۱ گل زده و ۱۶ خورده) میزبان ایپسویچ تاون (۱۳ امتیاز، رتبهٔ ۲۰) است؛ فرم پنج بازی اخیر: آرسنال WDWWL و ایپسویچ تاون LDLLL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۸۱٪، ۱۲٪ و ۷٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد آرسنال» با اطمینان ۷۸٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401879185/ipswich-town-arsenal",
+     "analysis": "آرسنال با ۴۱ امتیاز از ۱۸ بازی (رتبهٔ ۱، ۳۱ گل زده و ۱۶ خورده) میزبان ایپسویچ تاون (۱۳ امتیاز، رتبهٔ ۲۰) است؛ فرم پنج بازی اخیر: آرسنال WDWWL و ایپسویچ تاون LDLLL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۸۱٪، ۱۲٪ و ۷٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد آرسنال» با اطمینان ۷۸٪.",
      "kind": "live",
      "done": false
     },
@@ -730,18 +716,18 @@
      "timeISO": "2027-01-02T15:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/384.png"
+      "icons/teams/337.png",
+      "icons/teams/384.png"
      ],
      "home": {
       "id": "337",
       "name": "برنتفورد",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+      "logo": "icons/teams/337.png"
      },
      "away": {
       "id": "384",
       "name": "کریستال پالاس",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png"
+      "logo": "icons/teams/384.png"
      },
      "pick": {
       "type": "home",
@@ -812,11 +798,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 3.5,
      "line": "لیگ برتر انگلیس • برد برنتفورد ۶۵٪ • نتیجه ۲-۰ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "برنتفورد با ۲۹ امتیاز از ۱۸ بازی (رتبهٔ ۶، ۳۲ گل زده و ۱۸ خورده) میزبان کریستال پالاس (۱۳ امتیاز، رتبهٔ ۱۹) است؛ فرم پنج بازی اخیر: برنتفورد WDLWD و کریستال پالاس LDDWW. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۵۸٪، ۲۲٪ و ۱۹٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد برنتفورد» با اطمینان ۶۵٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401879184/crystal-palace-brentford",
+     "analysis": "برنتفورد با ۲۹ امتیاز از ۱۸ بازی (رتبهٔ ۶، ۳۲ گل زده و ۱۸ خورده) میزبان کریستال پالاس (۱۳ امتیاز، رتبهٔ ۱۹) است؛ فرم پنج بازی اخیر: برنتفورد WDLWD و کریستال پالاس LDDWW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۵۸٪، ۲۲٪ و ۱۹٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد برنتفورد» با اطمینان ۶۵٪.",
      "kind": "live",
      "done": false
     },
@@ -829,18 +813,18 @@
      "timeISO": "2027-01-02T15:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/388.png"
+      "icons/teams/364.png",
+      "icons/teams/388.png"
      ],
      "home": {
       "id": "364",
       "name": "لیورپول",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+      "logo": "icons/teams/364.png"
      },
      "away": {
       "id": "388",
       "name": "کاونتری سیتی",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png"
+      "logo": "icons/teams/388.png"
      },
      "pick": {
       "type": "home",
@@ -911,11 +895,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 3.5,
      "line": "لیگ برتر انگلیس • برد لیورپول ۷۳٪ • نتیجه ۲-۰ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "لیورپول با ۳۳ امتیاز از ۱۸ بازی (رتبهٔ ۴، ۲۹ گل زده و ۱۹ خورده) میزبان کاونتری سیتی (۱۶ امتیاز، رتبهٔ ۱۷) است؛ فرم پنج بازی اخیر: لیورپول WDWWD و کاونتری سیتی LLDLL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۷۷٪، ۱۴٪ و ۹٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد لیورپول» با اطمینان ۷۳٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401879181/coventry-city-liverpool",
+     "analysis": "لیورپول با ۳۳ امتیاز از ۱۸ بازی (رتبهٔ ۴، ۲۹ گل زده و ۱۹ خورده) میزبان کاونتری سیتی (۱۶ امتیاز، رتبهٔ ۱۷) است؛ فرم پنج بازی اخیر: لیورپول WDWWD و کاونتری سیتی LLDLL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۷۷٪، ۱۴٪ و ۹٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد لیورپول» با اطمینان ۷۳٪.",
      "kind": "live",
      "done": false
     },
@@ -928,18 +910,18 @@
      "timeISO": "2027-01-02T15:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/370.png"
+      "icons/teams/393.png",
+      "icons/teams/370.png"
      ],
      "home": {
       "id": "393",
       "name": "ناتینگهام فارست",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png"
+      "logo": "icons/teams/393.png"
      },
      "away": {
       "id": "370",
       "name": "فولام",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png"
+      "logo": "icons/teams/370.png"
      },
      "pick": {
       "type": "dc_home",
@@ -1010,11 +992,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لیگ برتر انگلیس • برد یا تساوی ناتینگهام فارست ۷۸٪ • نتیجه ۱-۰ • زیر ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "ناتینگهام فارست با ۱۹ امتیاز از ۱۸ بازی (رتبهٔ ۱۳، ۱۹ گل زده و ۲۵ خورده) میزبان فولام (۱۳ امتیاز، رتبهٔ ۱۸) است؛ فرم پنج بازی اخیر: ناتینگهام فارست DLWDD و فولام LLLLD. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۵۰٪، ۲۷٪ و ۲۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی ناتینگهام فارست» با اطمینان ۷۸٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401879179/fulham-nottingham-forest",
+     "analysis": "ناتینگهام فارست با ۱۹ امتیاز از ۱۸ بازی (رتبهٔ ۱۳، ۱۹ گل زده و ۲۵ خورده) میزبان فولام (۱۳ امتیاز، رتبهٔ ۱۸) است؛ فرم پنج بازی اخیر: ناتینگهام فارست DLWDD و فولام LLLLD. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۵۰٪، ۲۷٪ و ۲۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی ناتینگهام فارست» با اطمینان ۷۸٪.",
      "kind": "live",
      "done": false
     },
@@ -1027,18 +1007,18 @@
      "timeISO": "2027-01-02T15:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/306.png"
+      "icons/teams/366.png",
+      "icons/teams/306.png"
      ],
      "home": {
       "id": "366",
       "name": "ساندرلند",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+      "logo": "icons/teams/366.png"
      },
      "away": {
       "id": "306",
       "name": "هال سیتی",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png"
+      "logo": "icons/teams/306.png"
      },
      "pick": {
       "type": "dc_home",
@@ -1109,11 +1089,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لیگ برتر انگلیس • برد یا تساوی ساندرلند ۶۸٪ • نتیجه ۱-۱ • زیر ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "ساندرلند با ۱۷ امتیاز از ۱۸ بازی (رتبهٔ ۱۶، ۱۶ گل زده و ۲۷ خورده) میزبان هال سیتی (۲۵ امتیاز، رتبهٔ ۱۱) است؛ فرم پنج بازی اخیر: ساندرلند LWDLD و هال سیتی LDLWW. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۴۷٪، ۲۹٪ و ۲۴٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی ساندرلند» با اطمینان ۶۸٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401879178/hull-city-sunderland",
+     "analysis": "ساندرلند با ۱۷ امتیاز از ۱۸ بازی (رتبهٔ ۱۶، ۱۶ گل زده و ۲۷ خورده) میزبان هال سیتی (۲۵ امتیاز، رتبهٔ ۱۱) است؛ فرم پنج بازی اخیر: ساندرلند LWDLD و هال سیتی LDLWW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۴۷٪، ۲۹٪ و ۲۴٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی ساندرلند» با اطمینان ۶۸٪.",
      "kind": "live",
      "done": false
     },
@@ -1126,18 +1104,18 @@
      "timeISO": "2027-01-02T15:15:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/94.png"
+      "icons/teams/1538.png",
+      "icons/teams/94.png"
      ],
      "home": {
       "id": "1538",
       "name": "لوانته",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png"
+      "logo": "icons/teams/1538.png"
      },
      "away": {
       "id": "94",
       "name": "والنسیا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png"
+      "logo": "icons/teams/94.png"
      },
      "pick": {
       "type": "dc_home",
@@ -1208,11 +1186,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لالیگا • برد یا تساوی لوانته ۶۹٪ • نتیجه ۱-۱ • زیر ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "لوانته با ۱۳ امتیاز از ۱۷ بازی (رتبهٔ ۱۸، ۲۲ گل زده و ۳۱ خورده) میزبان والنسیا (۱۷ امتیاز، رتبهٔ ۱۵) است؛ فرم پنج بازی اخیر: لوانته DDLLL و والنسیا DWDWW. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۳۶٪، ۲۹٪ و ۳۵٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لوانته» با اطمینان ۶۹٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401882753/valencia-levante",
+     "analysis": "لوانته با ۱۳ امتیاز از ۱۷ بازی (رتبهٔ ۱۸، ۲۲ گل زده و ۳۱ خورده) میزبان والنسیا (۱۷ امتیاز، رتبهٔ ۱۵) است؛ فرم پنج بازی اخیر: لوانته DDLLL و والنسیا DWDWW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۳۶٪، ۲۹٪ و ۳۵٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لوانته» با اطمینان ۶۹٪.",
      "kind": "live",
      "done": false
     },
@@ -1225,18 +1201,18 @@
      "timeISO": "2027-01-02T16:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/176.png"
+      "icons/teams/6997.png",
+      "icons/teams/176.png"
      ],
      "home": {
       "id": "6997",
       "name": "برست",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png"
+      "logo": "icons/teams/6997.png"
      },
      "away": {
       "id": "176",
       "name": "مارسی",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png"
+      "logo": "icons/teams/176.png"
      },
      "pick": {
       "type": "dc_home",
@@ -1307,11 +1283,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": "DraftKings",
      "marketTotalLine": 2.5,
      "line": "لوشامپیونه • برد یا تساوی برست ۶۳٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "برست با ۲۱ امتیاز از ۱۴ بازی (رتبهٔ ۹، ۲۳ گل زده و ۱۷ خورده) میزبان مارسی (۲۷ امتیاز، رتبهٔ ۲) است؛ فرم پنج بازی اخیر: برست WLLWW و مارسی WWDWW. ضریب بازار (DraftKings) شانس برد خانگی، تساوی و برد مهمان را ۳۵٪، ۲۷٪ و ۳۸٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی برست» با اطمینان ۶۳٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401876367/marseille-brest",
+     "analysis": "برست با ۲۱ امتیاز از ۱۴ بازی (رتبهٔ ۹، ۲۳ گل زده و ۱۷ خورده) میزبان مارسی (۲۷ امتیاز، رتبهٔ ۲) است؛ فرم پنج بازی اخیر: برست WLLWW و مارسی WWDWW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۳۵٪، ۲۷٪ و ۳۸٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی برست» با اطمینان ۶۳٪.",
      "kind": "live",
      "done": false
     },
@@ -1324,18 +1298,18 @@
      "timeISO": "2027-01-02T17:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png"
+      "icons/teams/104.png",
+      "icons/teams/4057.png"
      ],
      "home": {
       "id": "104",
       "name": "رم",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png"
+      "logo": "icons/teams/104.png"
      },
      "away": {
       "id": "4057",
       "name": "فروزینونه",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png"
+      "logo": "icons/teams/4057.png"
      },
      "pick": {
       "type": "dc_home",
@@ -1406,11 +1380,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 4.5,
      "line": "سری آ • برد یا تساوی رم ۸۱٪ • نتیجه ۲-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "رم با ۳۳ امتیاز از ۱۶ بازی (رتبهٔ ۴، ۴۱ گل زده و ۱۷ خورده) میزبان فروزینونه (۲۷ امتیاز، رتبهٔ ۷) است؛ فرم پنج بازی اخیر: رم LLDLW و فروزینونه LWDWL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۶۵٪، ۱۸٪ و ۱۸٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی رم» با اطمینان ۸۱٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401875076/frosinone-as-roma",
+     "analysis": "رم با ۳۳ امتیاز از ۱۶ بازی (رتبهٔ ۴، ۴۱ گل زده و ۱۷ خورده) میزبان فروزینونه (۲۷ امتیاز، رتبهٔ ۷) است؛ فرم پنج بازی اخیر: رم LLDLW و فروزینونه LWDWL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۶۵٪، ۱۸٪ و ۱۸٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی رم» با اطمینان ۸۱٪.",
      "kind": "live",
      "done": false
     },
@@ -1423,18 +1395,18 @@
      "timeISO": "2027-01-02T17:30:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/362.png"
+      "icons/teams/349.png",
+      "icons/teams/362.png"
      ],
      "home": {
       "id": "349",
       "name": "بورنموث",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png"
+      "logo": "icons/teams/349.png"
      },
      "away": {
       "id": "362",
       "name": "استون ویلا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png"
+      "logo": "icons/teams/362.png"
      },
      "pick": {
       "type": "dc_home",
@@ -1505,11 +1477,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لیگ برتر انگلیس • برد یا تساوی بورنموث ۶۶٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "بورنموث با ۲۶ امتیاز از ۱۸ بازی (رتبهٔ ۱۰، ۲۴ گل زده و ۲۳ خورده) میزبان استون ویلا (۲۸ امتیاز، رتبهٔ ۸) است؛ فرم پنج بازی اخیر: بورنموث WLDLL و استون ویلا LWWWD. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۴۱٪، ۲۶٪ و ۳۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی بورنموث» با اطمینان ۶۶٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401878729/aston-villa-afc-bournemouth",
+     "analysis": "بورنموث با ۲۶ امتیاز از ۱۸ بازی (رتبهٔ ۱۰، ۲۴ گل زده و ۲۳ خورده) میزبان استون ویلا (۲۸ امتیاز، رتبهٔ ۸) است؛ فرم پنج بازی اخیر: بورنموث WLDLL و استون ویلا LWWWD. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۴۱٪، ۲۶٪ و ۳۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی بورنموث» با اطمینان ۶۶٪.",
      "kind": "live",
      "done": false
     },
@@ -1522,18 +1492,18 @@
      "timeISO": "2027-01-02T17:30:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/97.png"
+      "icons/teams/89.png",
+      "icons/teams/97.png"
      ],
      "home": {
       "id": "89",
       "name": "رئال سوسیداد",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png"
+      "logo": "icons/teams/89.png"
      },
      "away": {
       "id": "97",
       "name": "اوساسونا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png"
+      "logo": "icons/teams/97.png"
      },
      "pick": {
       "type": "dc_home",
@@ -1604,11 +1574,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لالیگا • برد یا تساوی رئال سوسیداد ۸۰٪ • نتیجه ۲-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "رئال سوسیداد با ۲۵ امتیاز از ۱۸ بازی (رتبهٔ ۸، ۲۸ گل زده و ۳۷ خورده) میزبان اوساسونا (۱۹ امتیاز، رتبهٔ ۱۴) است؛ فرم پنج بازی اخیر: رئال سوسیداد LWWWL و اوساسونا DLLWW. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۵۸٪، ۲۳٪ و ۱۹٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی رئال سوسیداد» با اطمینان ۸۰٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401882748/osasuna-real-sociedad",
+     "analysis": "رئال سوسیداد با ۲۵ امتیاز از ۱۸ بازی (رتبهٔ ۸، ۲۸ گل زده و ۳۷ خورده) میزبان اوساسونا (۱۹ امتیاز، رتبهٔ ۱۴) است؛ فرم پنج بازی اخیر: رئال سوسیداد LWWWL و اوساسونا DLLWW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۵۸٪، ۲۳٪ و ۱۹٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی رئال سوسیداد» با اطمینان ۸۰٪.",
      "kind": "live",
      "done": false
     },
@@ -1621,18 +1589,18 @@
      "timeISO": "2027-01-02T19:45:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/103.png"
+      "icons/teams/4007.png",
+      "icons/teams/103.png"
      ],
      "home": {
       "id": "4007",
       "name": "مونزا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png"
+      "logo": "icons/teams/4007.png"
      },
      "away": {
       "id": "103",
       "name": "میلان",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png"
+      "logo": "icons/teams/103.png"
      },
      "pick": {
       "type": "dc_away",
@@ -1703,11 +1671,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "سری آ • برد یا تساوی میلان ۷۳٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "مونزا با ۱۹ امتیاز از ۱۶ بازی (رتبهٔ ۱۲، ۲۶ گل زده و ۳۱ خورده) میزبان میلان (۳۵ امتیاز، رتبهٔ ۳) است؛ فرم پنج بازی اخیر: مونزا WWWLW و میلان DDWWW. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۲۱٪، ۲۵٪ و ۵۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی میلان» با اطمینان ۷۳٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401874986/ac-milan-monza",
+     "analysis": "مونزا با ۱۹ امتیاز از ۱۶ بازی (رتبهٔ ۱۲، ۲۶ گل زده و ۳۱ خورده) میزبان میلان (۳۵ امتیاز، رتبهٔ ۳) است؛ فرم پنج بازی اخیر: مونزا WWWLW و میلان DDWWW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۲۱٪، ۲۵٪ و ۵۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی میلان» با اطمینان ۷۳٪.",
      "kind": "live",
      "done": false
     },
@@ -1720,18 +1686,18 @@
      "timeISO": "2027-01-02T20:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/83.png"
+      "icons/teams/88.png",
+      "icons/teams/83.png"
      ],
      "home": {
       "id": "88",
       "name": "اسپانیول",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png"
+      "logo": "icons/teams/88.png"
      },
      "away": {
       "id": "83",
       "name": "بارسلونا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png"
+      "logo": "icons/teams/83.png"
      },
      "pick": {
       "type": "away",
@@ -1802,11 +1768,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 3.5,
      "line": "لالیگا • برد بارسلونا ۶۶٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "اسپانیول با ۲۱ امتیاز از ۱۷ بازی (رتبهٔ ۱۰، ۱۹ گل زده و ۱۷ خورده) میزبان بارسلونا (۵۱ امتیاز، رتبهٔ ۱) است؛ فرم پنج بازی اخیر: اسپانیول DDDDW و بارسلونا WWWWW. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۷٪، ۱۲٪ و ۸۱٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد بارسلونا» با اطمینان ۶۶٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401882754/barcelona-espanyol",
+     "analysis": "اسپانیول با ۲۱ امتیاز از ۱۷ بازی (رتبهٔ ۱۰، ۱۹ گل زده و ۱۷ خورده) میزبان بارسلونا (۵۱ امتیاز، رتبهٔ ۱) است؛ فرم پنج بازی اخیر: اسپانیول DDDDW و بارسلونا WWWWW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۷٪، ۱۲٪ و ۸۱٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد بارسلونا» با اطمینان ۶۶٪.",
      "kind": "live",
      "done": false
     },
@@ -1819,18 +1783,18 @@
      "timeISO": "2027-01-02T20:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png"
+      "icons/teams/174.png",
+      "icons/teams/2502.png"
      ],
      "home": {
       "id": "174",
       "name": "موناکو",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png"
+      "logo": "icons/teams/174.png"
      },
      "away": {
       "id": "2502",
       "name": "نیس",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png"
+      "logo": "icons/teams/2502.png"
      },
      "pick": {
       "type": "dc_home",
@@ -1901,11 +1865,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لوشامپیونه • برد یا تساوی موناکو ۷۲٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "موناکو با ۲۳ امتیاز از ۱۴ بازی (رتبهٔ ۵، ۲۱ گل زده و ۱۸ خورده) میزبان نیس (۲۰ امتیاز، رتبهٔ ۱۱) است؛ فرم پنج بازی اخیر: موناکو WWLDW و نیس WLLWL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۴۹٪، ۲۵٪ و ۲۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی موناکو» با اطمینان ۷۲٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401876363/nice-as-monaco",
+     "analysis": "موناکو با ۲۳ امتیاز از ۱۴ بازی (رتبهٔ ۵، ۲۱ گل زده و ۱۸ خورده) میزبان نیس (۲۰ امتیاز، رتبهٔ ۱۱) است؛ فرم پنج بازی اخیر: موناکو WWLDW و نیس WLLWL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۴۹٪، ۲۵٪ و ۲۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی موناکو» با اطمینان ۷۲٪.",
      "kind": "live",
      "done": false
     },
@@ -1918,18 +1880,18 @@
      "timeISO": "2027-01-02T20:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/273.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/172.png"
+      "icons/teams/273.png",
+      "icons/teams/172.png"
      ],
      "home": {
       "id": "273",
       "name": "لوریان",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png"
+      "logo": "icons/teams/273.png"
      },
      "away": {
       "id": "172",
       "name": "اوسر",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png"
+      "logo": "icons/teams/172.png"
      },
      "pick": {
       "type": "dc_home",
@@ -2000,11 +1962,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لوشامپیونه • برد یا تساوی لوریان ۸۱٪ • نتیجه ۱-۰ • زیر ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "لوریان با ۲۲ امتیاز از ۱۴ بازی (رتبهٔ ۸، ۱۴ گل زده و ۱۱ خورده) میزبان اوسر (۱۳ امتیاز، رتبهٔ ۱۶) است؛ فرم پنج بازی اخیر: لوریان WWWLD و اوسر WDDLD. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۵۶٪، ۲۵٪ و ۱۹٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لوریان» با اطمینان ۸۱٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401876364/aj-auxerre-lorient",
+     "analysis": "لوریان با ۲۲ امتیاز از ۱۴ بازی (رتبهٔ ۸، ۱۴ گل زده و ۱۱ خورده) میزبان اوسر (۱۳ امتیاز، رتبهٔ ۱۶) است؛ فرم پنج بازی اخیر: لوریان WWWLD و اوسر WDDLD. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۵۶٪، ۲۵٪ و ۱۹٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لوریان» با اطمینان ۸۱٪.",
      "kind": "live",
      "done": false
     },
@@ -2017,18 +1977,18 @@
      "timeISO": "2027-01-02T20:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png"
+      "icons/teams/179.png",
+      "icons/teams/7868.png"
      ],
      "home": {
       "id": "179",
       "name": "تولوز",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png"
+      "logo": "icons/teams/179.png"
      },
      "away": {
       "id": "7868",
       "name": "آنژه",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png"
+      "logo": "icons/teams/7868.png"
      },
      "pick": {
       "type": "dc_home",
@@ -2099,11 +2059,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لوشامپیونه • برد یا تساوی تولوز ۸۴٪ • نتیجه ۱-۰ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "تولوز با ۱۸ امتیاز از ۱۴ بازی (رتبهٔ ۱۲، ۲۰ گل زده و ۲۰ خورده) میزبان آنژه (۱۱ امتیاز، رتبهٔ ۱۷) است؛ فرم پنج بازی اخیر: تولوز LDLWD و آنژه LWLLL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۶۳٪، ۲۱٪ و ۱۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی تولوز» با اطمینان ۸۴٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401876361/angers-toulouse",
+     "analysis": "تولوز با ۱۸ امتیاز از ۱۴ بازی (رتبهٔ ۱۲، ۲۰ گل زده و ۲۰ خورده) میزبان آنژه (۱۱ امتیاز، رتبهٔ ۱۷) است؛ فرم پنج بازی اخیر: تولوز LDLWD و آنژه LWLLL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۶۳٪، ۲۱٪ و ۱۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی تولوز» با اطمینان ۸۴٪.",
      "kind": "live",
      "done": false
     },
@@ -2116,18 +2074,18 @@
      "timeISO": "2027-01-02T20:00:00Z",
      "dateKey": "2027-01-02",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/169.png"
+      "icons/teams/170.png",
+      "icons/teams/169.png"
      ],
      "home": {
       "id": "170",
       "name": "تروا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png"
+      "logo": "icons/teams/170.png"
      },
      "away": {
       "id": "169",
       "name": "رن",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png"
+      "logo": "icons/teams/169.png"
      },
      "pick": {
       "type": "dc_away",
@@ -2198,11 +2156,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لوشامپیونه • برد یا تساوی رن ۶۹٪ • نتیجه ۱-۲ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "تروا با ۱۴ امتیاز از ۱۴ بازی (رتبهٔ ۱۴، ۱۳ گل زده و ۲۴ خورده) میزبان رن (۲۳ امتیاز، رتبهٔ ۶) است؛ فرم پنج بازی اخیر: تروا WWLLW و رن WWWWL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۲۷٪، ۲۵٪ و ۴۸٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی رن» با اطمینان ۶۹٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401876360/stade-rennais-troyes",
+     "analysis": "تروا با ۱۴ امتیاز از ۱۴ بازی (رتبهٔ ۱۴، ۱۳ گل زده و ۲۴ خورده) میزبان رن (۲۳ امتیاز، رتبهٔ ۶) است؛ فرم پنج بازی اخیر: تروا WWLLW و رن WWWWL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۲۷٪، ۲۵٪ و ۴۸٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی رن» با اطمینان ۶۹٪.",
      "kind": "live",
      "done": false
     }
@@ -2223,18 +2179,18 @@
      "timeISO": "2027-01-03T11:30:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png"
+      "icons/teams/110.png",
+      "icons/teams/3997.png"
      ],
      "home": {
       "id": "110",
       "name": "اینتر",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png"
+      "logo": "icons/teams/110.png"
      },
      "away": {
       "id": "3997",
       "name": "ساسولو",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png"
+      "logo": "icons/teams/3997.png"
      },
      "pick": {
       "type": "home",
@@ -2305,11 +2261,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": "DraftKings",
      "marketTotalLine": 3.5,
      "line": "سری آ • برد اینتر ۷۳٪ • نتیجه ۲-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "اینتر با ۳۷ امتیاز از ۱۶ بازی (رتبهٔ ۲، ۴۸ گل زده و ۲۵ خورده) میزبان ساسولو (۱۵ امتیاز، رتبهٔ ۱۵) است؛ فرم پنج بازی اخیر: اینتر LWDLD و ساسولو WWLLD. ضریب بازار (DraftKings) شانس برد خانگی، تساوی و برد مهمان را ۷۶٪، ۱۴٪ و ۱۰٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد اینتر» با اطمینان ۷۳٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401874793/sassuolo-internazionale",
+     "analysis": "اینتر با ۳۷ امتیاز از ۱۶ بازی (رتبهٔ ۲، ۴۸ گل زده و ۲۵ خورده) میزبان ساسولو (۱۵ امتیاز، رتبهٔ ۱۵) است؛ فرم پنج بازی اخیر: اینتر LWDLD و ساسولو WWLLD. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۷۶٪، ۱۴٪ و ۱۰٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد اینتر» با اطمینان ۷۳٪.",
      "kind": "live",
      "done": false
     },
@@ -2322,18 +2276,18 @@
      "timeISO": "2027-01-03T13:00:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/243.png"
+      "icons/teams/102.png",
+      "icons/teams/243.png"
      ],
      "home": {
       "id": "102",
       "name": "ویارئال",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png"
+      "logo": "icons/teams/102.png"
      },
      "away": {
       "id": "243",
       "name": "سویا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png"
+      "logo": "icons/teams/243.png"
      },
      "pick": {
       "type": "dc_home",
@@ -2404,11 +2358,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": "DraftKings",
      "marketTotalLine": 2.5,
      "line": "لالیگا • برد یا تساوی ویارئال ۷۰٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "ویارئال با ۲۷ امتیاز از ۱۷ بازی (رتبهٔ ۷، ۲۹ گل زده و ۲۱ خورده) میزبان سویا (۲۹ امتیاز، رتبهٔ ۵) است؛ فرم پنج بازی اخیر: ویارئال DLWWW و سویا WWDWW. ضریب بازار (DraftKings) شانس برد خانگی، تساوی و برد مهمان را ۵۰٪، ۲۵٪ و ۲۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی ویارئال» با اطمینان ۷۰٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401882747/sevilla-villarreal",
+     "analysis": "ویارئال با ۲۷ امتیاز از ۱۷ بازی (رتبهٔ ۷، ۲۹ گل زده و ۲۱ خورده) میزبان سویا (۲۹ امتیاز، رتبهٔ ۵) است؛ فرم پنج بازی اخیر: ویارئال DLWWW و سویا WWDWW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۵۰٪، ۲۵٪ و ۲۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی ویارئال» با اطمینان ۷۰٪.",
      "kind": "live",
      "done": false
     },
@@ -2421,18 +2373,18 @@
      "timeISO": "2027-01-03T14:00:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/361.png"
+      "icons/teams/363.png",
+      "icons/teams/361.png"
      ],
      "home": {
       "id": "363",
       "name": "چلسی",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png"
+      "logo": "icons/teams/363.png"
      },
      "away": {
       "id": "361",
       "name": "نیوکاسل یونایتد",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png"
+      "logo": "icons/teams/361.png"
      },
      "pick": {
       "type": "dc_home",
@@ -2503,11 +2455,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": "DraftKings",
      "marketTotalLine": 3.5,
      "line": "لیگ برتر انگلیس • برد یا تساوی چلسی ۷۴٪ • نتیجه ۲-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "چلسی با ۲۹ امتیاز از ۱۸ بازی (رتبهٔ ۷، ۳۷ گل زده و ۳۰ خورده) میزبان نیوکاسل یونایتد (۲۶ امتیاز، رتبهٔ ۹) است؛ فرم پنج بازی اخیر: چلسی WWLDW و نیوکاسل یونایتد DLWWL. ضریب بازار (DraftKings) شانس برد خانگی، تساوی و برد مهمان را ۵۴٪، ۲۳٪ و ۲۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی چلسی» با اطمینان ۷۴٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401879183/newcastle-united-chelsea",
+     "analysis": "چلسی با ۲۹ امتیاز از ۱۸ بازی (رتبهٔ ۷، ۳۷ گل زده و ۳۰ خورده) میزبان نیوکاسل یونایتد (۲۶ امتیاز، رتبهٔ ۹) است؛ فرم پنج بازی اخیر: چلسی WWLDW و نیوکاسل یونایتد DLWWL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۵۴٪، ۲۳٪ و ۲۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی چلسی» با اطمینان ۷۴٪.",
      "kind": "live",
      "done": false
     },
@@ -2520,18 +2470,18 @@
      "timeISO": "2027-01-03T14:00:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/113.png"
+      "icons/teams/2572.png",
+      "icons/teams/113.png"
      ],
      "home": {
       "id": "2572",
       "name": "کومو",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png"
+      "logo": "icons/teams/2572.png"
      },
      "away": {
       "id": "113",
       "name": "لچه",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png"
+      "logo": "icons/teams/113.png"
      },
      "pick": {
       "type": "home",
@@ -2602,11 +2552,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 3.5,
      "line": "سری آ • برد کومو ۷۲٪ • نتیجه ۲-۰ • بالای ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "کومو با ۳۳ امتیاز از ۱۶ بازی (رتبهٔ ۵، ۲۶ گل زده و ۱۴ خورده) میزبان لچه (۱۳ امتیاز، رتبهٔ ۱۶) است؛ فرم پنج بازی اخیر: کومو DWDLL و لچه LLWLL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۷۵٪، ۱۵٪ و ۱۰٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد کومو» با اطمینان ۷۲٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401874830/lecce-como",
+     "analysis": "کومو با ۳۳ امتیاز از ۱۶ بازی (رتبهٔ ۵، ۲۶ گل زده و ۱۴ خورده) میزبان لچه (۱۳ امتیاز، رتبهٔ ۱۶) است؛ فرم پنج بازی اخیر: کومو DWDLL و لچه LLWLL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۷۵٪، ۱۵٪ و ۱۰٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد کومو» با اطمینان ۷۲٪.",
      "kind": "live",
      "done": false
     },
@@ -2619,18 +2567,18 @@
      "timeISO": "2027-01-03T14:00:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/105.png"
+      "icons/teams/118.png",
+      "icons/teams/105.png"
      ],
      "home": {
       "id": "118",
       "name": "اودینزه",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png"
+      "logo": "icons/teams/118.png"
      },
      "away": {
       "id": "105",
       "name": "آتالانتا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png"
+      "logo": "icons/teams/105.png"
      },
      "pick": {
       "type": "dc_away",
@@ -2701,11 +2649,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "سری آ • برد یا تساوی آتالانتا ۶۹٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "اودینزه با ۱۲ امتیاز از ۱۶ بازی (رتبهٔ ۱۸، ۱۸ گل زده و ۳۳ خورده) میزبان آتالانتا (۲۳ امتیاز، رتبهٔ ۹) است؛ فرم پنج بازی اخیر: اودینزه WLLWD و آتالانتا DWWWD. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۲۹٪، ۲۶٪ و ۴۵٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی آتالانتا» با اطمینان ۶۹٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401874770/atalanta-udinese",
+     "analysis": "اودینزه با ۱۲ امتیاز از ۱۶ بازی (رتبهٔ ۱۸، ۱۸ گل زده و ۳۳ خورده) میزبان آتالانتا (۲۳ امتیاز، رتبهٔ ۹) است؛ فرم پنج بازی اخیر: اودینزه WLLWD و آتالانتا DWWWD. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۲۹٪، ۲۶٪ و ۴۵٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی آتالانتا» با اطمینان ۶۹٪.",
      "kind": "live",
      "done": false
     },
@@ -2718,18 +2664,18 @@
      "timeISO": "2027-01-03T14:00:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/2697.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/167.png"
+      "icons/teams/2697.png",
+      "icons/teams/167.png"
      ],
      "home": {
       "id": "2697",
       "name": "لومان",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2697.png"
+      "logo": "icons/teams/2697.png"
      },
      "away": {
       "id": "167",
       "name": "لیون",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png"
+      "logo": "icons/teams/167.png"
      },
      "pick": {
       "type": "dc_away",
@@ -2800,11 +2746,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": "DraftKings",
      "marketTotalLine": 2.5,
      "line": "لوشامپیونه • برد یا تساوی لیون ۷۰٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "لومان با ۱۵ امتیاز از ۱۴ بازی (رتبهٔ ۱۳، ۱۷ گل زده و ۲۴ خورده) میزبان لیون (۲۳ امتیاز، رتبهٔ ۴) است؛ فرم پنج بازی اخیر: لومان DLDWW و لیون WLDWL. ضریب بازار (DraftKings) شانس برد خانگی، تساوی و برد مهمان را ۲۵٪، ۲۷٪ و ۴۸٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لیون» با اطمینان ۷۰٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401876366/lyon-le-mans",
+     "analysis": "لومان با ۱۵ امتیاز از ۱۴ بازی (رتبهٔ ۱۳، ۱۷ گل زده و ۲۴ خورده) میزبان لیون (۲۳ امتیاز، رتبهٔ ۴) است؛ فرم پنج بازی اخیر: لومان DLDWW و لیون WLDWL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۲۵٪، ۲۷٪ و ۴۸٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لیون» با اطمینان ۷۰٪.",
      "kind": "live",
      "done": false
     },
@@ -2817,18 +2761,18 @@
      "timeISO": "2027-01-03T15:15:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png"
+      "icons/teams/86.png",
+      "icons/teams/2922.png"
      ],
      "home": {
       "id": "86",
       "name": "رئال مادرید",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png"
+      "logo": "icons/teams/86.png"
      },
      "away": {
       "id": "2922",
       "name": "ختافه",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png"
+      "logo": "icons/teams/2922.png"
      },
      "pick": {
       "type": "home",
@@ -2899,11 +2843,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 3.5,
      "line": "لالیگا • برد رئال مادرید ۸۳٪ • نتیجه ۲-۰ • بالای ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "رئال مادرید با ۴۳ امتیاز از ۱۸ بازی (رتبهٔ ۲، ۴۷ گل زده و ۱۴ خورده) میزبان ختافه (۱۶ امتیاز، رتبهٔ ۱۶) است؛ فرم پنج بازی اخیر: رئال مادرید WWWWD و ختافه DWLWL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۸۸٪، ۸٪ و ۴٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد رئال مادرید» با اطمینان ۸۳٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401882749/getafe-real-madrid",
+     "analysis": "رئال مادرید با ۴۳ امتیاز از ۱۸ بازی (رتبهٔ ۲، ۴۷ گل زده و ۱۴ خورده) میزبان ختافه (۱۶ امتیاز، رتبهٔ ۱۶) است؛ فرم پنج بازی اخیر: رئال مادرید WWWWD و ختافه DWLWL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۸۸٪، ۸٪ و ۴٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد رئال مادرید» با اطمینان ۸۳٪.",
      "kind": "live",
      "done": false
     },
@@ -2916,18 +2858,18 @@
      "timeISO": "2027-01-03T16:15:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/180.png"
+      "icons/teams/166.png",
+      "icons/teams/180.png"
      ],
      "home": {
       "id": "166",
       "name": "لیل",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png"
+      "logo": "icons/teams/166.png"
      },
      "away": {
       "id": "180",
       "name": "استراسبورگ",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/180.png"
+      "logo": "icons/teams/180.png"
      },
      "pick": {
       "type": "dc_home",
@@ -2998,11 +2940,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لوشامپیونه • برد یا تساوی لیل ۷۶٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "لیل با ۲۲ امتیاز از ۱۴ بازی (رتبهٔ ۷، ۱۶ گل زده و ۱۳ خورده) میزبان استراسبورگ (۱۳ امتیاز، رتبهٔ ۱۵) است؛ فرم پنج بازی اخیر: لیل WLWDL و استراسبورگ WLLWL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۴۸٪، ۲۷٪ و ۲۵٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لیل» با اطمینان ۷۶٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401876365/strasbourg-lille",
+     "analysis": "لیل با ۲۲ امتیاز از ۱۴ بازی (رتبهٔ ۷، ۱۶ گل زده و ۱۳ خورده) میزبان استراسبورگ (۱۳ امتیاز، رتبهٔ ۱۵) است؛ فرم پنج بازی اخیر: لیل WLWDL و استراسبورگ WLLWL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۴۸٪، ۲۷٪ و ۲۵٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لیل» با اطمینان ۷۶٪.",
      "kind": "live",
      "done": false
     },
@@ -3015,18 +2955,18 @@
      "timeISO": "2027-01-03T16:15:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png"
+      "icons/teams/6851.png",
+      "icons/teams/3236.png"
      ],
      "home": {
       "id": "6851",
       "name": "پاریس اف‌سی",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png"
+      "logo": "icons/teams/6851.png"
      },
      "away": {
       "id": "3236",
       "name": "لوهاور",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png"
+      "logo": "icons/teams/3236.png"
      },
      "pick": {
       "type": "home",
@@ -3097,11 +3037,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 3.5,
      "line": "لوشامپیونه • برد پاریس اف‌سی ۶۶٪ • نتیجه ۱-۰ • زیر ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "پاریس اف‌سی با ۲۴ امتیاز از ۱۴ بازی (رتبهٔ ۳، ۲۱ گل زده و ۱۳ خورده) میزبان لوهاور (۸ امتیاز، رتبهٔ ۱۸) است؛ فرم پنج بازی اخیر: پاریس اف‌سی LLDLW و لوهاور DWWLL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۷۱٪، ۱۸٪ و ۱۱٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد پاریس اف‌سی» با اطمینان ۶۶٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401876362/le-havre-ac-paris-fc",
+     "analysis": "پاریس اف‌سی با ۲۴ امتیاز از ۱۴ بازی (رتبهٔ ۳، ۲۱ گل زده و ۱۳ خورده) میزبان لوهاور (۸ امتیاز، رتبهٔ ۱۸) است؛ فرم پنج بازی اخیر: پاریس اف‌سی LLDLW و لوهاور DWWLL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۷۱٪، ۱۸٪ و ۱۱٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد پاریس اف‌سی» با اطمینان ۶۶٪.",
      "kind": "live",
      "done": false
     },
@@ -3114,18 +3052,18 @@
      "timeISO": "2027-01-03T16:30:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/367.png"
+      "icons/teams/382.png",
+      "icons/teams/367.png"
      ],
      "home": {
       "id": "382",
       "name": "منچسترسیتی",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+      "logo": "icons/teams/382.png"
      },
      "away": {
       "id": "367",
       "name": "تاتنهام",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png"
+      "logo": "icons/teams/367.png"
      },
      "pick": {
       "type": "dc_home",
@@ -3196,11 +3134,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لیگ برتر انگلیس • برد یا تساوی منچسترسیتی ۷۸٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "منچسترسیتی با ۳۵ امتیاز از ۱۸ بازی (رتبهٔ ۲، ۳۴ گل زده و ۲۲ خورده) میزبان تاتنهام (۲۴ امتیاز، رتبهٔ ۱۲) است؛ فرم پنج بازی اخیر: منچسترسیتی DWWWD و تاتنهام DWLLD. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۵۶٪، ۲۲٪ و ۲۱٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی منچسترسیتی» با اطمینان ۷۸٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401879180/tottenham-hotspur-manchester-city",
+     "analysis": "منچسترسیتی با ۳۵ امتیاز از ۱۸ بازی (رتبهٔ ۲، ۳۴ گل زده و ۲۲ خورده) میزبان تاتنهام (۲۴ امتیاز، رتبهٔ ۱۲) است؛ فرم پنج بازی اخیر: منچسترسیتی DWWWD و تاتنهام DWLLD. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۵۶٪، ۲۲٪ و ۲۱٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی منچسترسیتی» با اطمینان ۷۸٪.",
      "kind": "live",
      "done": false
     },
@@ -3213,18 +3149,18 @@
      "timeISO": "2027-01-03T17:00:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/114.png"
+      "icons/teams/115.png",
+      "icons/teams/114.png"
      ],
      "home": {
       "id": "115",
       "name": "پارما",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png"
+      "logo": "icons/teams/115.png"
      },
      "away": {
       "id": "114",
       "name": "ناپولی",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png"
+      "logo": "icons/teams/114.png"
      },
      "pick": {
       "type": "dc_away",
@@ -3295,11 +3231,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "سری آ • برد یا تساوی ناپولی ۷۸٪ • نتیجه ۱-۱ • زیر ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "پارما با ۱۱ امتیاز از ۱۶ بازی (رتبهٔ ۲۰، ۱۲ گل زده و ۳۰ خورده) میزبان ناپولی (۲۱ امتیاز، رتبهٔ ۱۰) است؛ فرم پنج بازی اخیر: پارما LWLLL و ناپولی DLDWL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۱۳٪، ۲۰٪ و ۶۷٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی ناپولی» با اطمینان ۷۸٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401875020/napoli-parma",
+     "analysis": "پارما با ۱۱ امتیاز از ۱۶ بازی (رتبهٔ ۲۰، ۱۲ گل زده و ۳۰ خورده) میزبان ناپولی (۲۱ امتیاز، رتبهٔ ۱۰) است؛ فرم پنج بازی اخیر: پارما LWLLL و ناپولی DLDWL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۱۳٪، ۲۰٪ و ۶۷٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی ناپولی» با اطمینان ۷۸٪.",
      "kind": "live",
      "done": false
     },
@@ -3312,18 +3246,18 @@
      "timeISO": "2027-01-03T17:30:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png"
+      "icons/teams/99.png",
+      "icons/teams/3751.png"
      ],
      "home": {
       "id": "99",
       "name": "مالاگا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png"
+      "logo": "icons/teams/99.png"
      },
      "away": {
       "id": "3751",
       "name": "الچه",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png"
+      "logo": "icons/teams/3751.png"
      },
      "pick": {
       "type": "dc_home",
@@ -3394,11 +3328,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لالیگا • برد یا تساوی مالاگا ۶۴٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "مالاگا با ۵ امتیاز از ۱۷ بازی (رتبهٔ ۲۰، ۱۵ گل زده و ۴۳ خورده) میزبان الچه (۱۲ امتیاز، رتبهٔ ۱۹) است؛ فرم پنج بازی اخیر: مالاگا LLLLW و الچه LDLLL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۳۸٪، ۲۷٪ و ۳۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی مالاگا» با اطمینان ۶۴٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401882752/elche-malaga",
+     "analysis": "مالاگا با ۵ امتیاز از ۱۷ بازی (رتبهٔ ۲۰، ۱۵ گل زده و ۴۳ خورده) میزبان الچه (۱۲ امتیاز، رتبهٔ ۱۹) است؛ فرم پنج بازی اخیر: مالاگا LLLLW و الچه LDLLL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۳۸٪، ۲۷٪ و ۳۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی مالاگا» با اطمینان ۶۴٪.",
      "kind": "live",
      "done": false
     },
@@ -3411,18 +3343,18 @@
      "timeISO": "2027-01-03T17:30:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/93.png"
+      "icons/teams/87.png",
+      "icons/teams/93.png"
      ],
      "home": {
       "id": "87",
       "name": "راسینگ سانتاندر",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png"
+      "logo": "icons/teams/87.png"
      },
      "away": {
       "id": "93",
       "name": "اتلتیک بیلبائو",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png"
+      "logo": "icons/teams/93.png"
      },
      "pick": {
       "type": "dc_away",
@@ -3493,11 +3425,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 3.5,
      "line": "لالیگا • برد یا تساوی اتلتیک بیلبائو ۷۶٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "راسینگ سانتاندر با ۲۱ امتیاز از ۱۷ بازی (رتبهٔ ۱۲، ۲۵ گل زده و ۴۰ خورده) میزبان اتلتیک بیلبائو (۲۷ امتیاز، رتبهٔ ۶) است؛ فرم پنج بازی اخیر: راسینگ سانتاندر LDLLW و اتلتیک بیلبائو WWDWD. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۲۲٪، ۲۲٪ و ۵۵٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی اتلتیک بیلبائو» با اطمینان ۷۶٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401882751/athletic-club-racing-santander",
+     "analysis": "راسینگ سانتاندر با ۲۱ امتیاز از ۱۷ بازی (رتبهٔ ۱۲، ۲۵ گل زده و ۴۰ خورده) میزبان اتلتیک بیلبائو (۲۷ امتیاز، رتبهٔ ۶) است؛ فرم پنج بازی اخیر: راسینگ سانتاندر LDLLW و اتلتیک بیلبائو WWDWD. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۲۲٪، ۲۲٪ و ۵۵٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی اتلتیک بیلبائو» با اطمینان ۷۶٪.",
      "kind": "live",
      "done": false
     },
@@ -3510,18 +3440,18 @@
      "timeISO": "2027-01-03T19:45:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/111.png"
+      "icons/teams/107.png",
+      "icons/teams/111.png"
      ],
      "home": {
       "id": "107",
       "name": "بولونیا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png"
+      "logo": "icons/teams/107.png"
      },
      "away": {
       "id": "111",
       "name": "یوونتوس",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png"
+      "logo": "icons/teams/111.png"
      },
      "pick": {
       "type": "dc_away",
@@ -3592,11 +3522,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "سری آ • برد یا تساوی یوونتوس ۶۶٪ • نتیجه ۱-۱ • زیر ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "بولونیا با ۲۵ امتیاز از ۱۶ بازی (رتبهٔ ۸، ۲۲ گل زده و ۱۸ خورده) میزبان یوونتوس (۲۷ امتیاز، رتبهٔ ۶) است؛ فرم پنج بازی اخیر: بولونیا WWLWD و یوونتوس WLWWW. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۲۴٪، ۲۸٪ و ۴۸٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی یوونتوس» با اطمینان ۶۶٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401875000/juventus-bologna",
+     "analysis": "بولونیا با ۲۵ امتیاز از ۱۶ بازی (رتبهٔ ۸، ۲۲ گل زده و ۱۸ خورده) میزبان یوونتوس (۲۷ امتیاز، رتبهٔ ۶) است؛ فرم پنج بازی اخیر: بولونیا WWLWD و یوونتوس WLWWW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۲۴٪، ۲۸٪ و ۴۸٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی یوونتوس» با اطمینان ۶۶٪.",
      "kind": "live",
      "done": false
     },
@@ -3609,18 +3537,18 @@
      "timeISO": "2027-01-03T19:45:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
+      "icons/teams/175.png",
+      "icons/teams/160.png"
      ],
      "home": {
       "id": "175",
       "name": "لانس",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png"
+      "logo": "icons/teams/175.png"
      },
      "away": {
       "id": "160",
       "name": "پاریس سن‌ژرمن",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
+      "logo": "icons/teams/160.png"
      },
      "pick": {
       "type": "dc_away",
@@ -3691,11 +3619,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 3.5,
      "line": "لوشامپیونه • برد یا تساوی پاریس سن‌ژرمن ۷۲٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "لانس با ۲۰ امتیاز از ۱۴ بازی (رتبهٔ ۱۰، ۲۵ گل زده و ۲۰ خورده) میزبان پاریس سن‌ژرمن (۳۵ امتیاز، رتبهٔ ۱) است؛ فرم پنج بازی اخیر: لانس WWWLW و پاریس سن‌ژرمن DWWDW. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۲۰٪، ۲۱٪ و ۶۰٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی پاریس سن‌ژرمن» با اطمینان ۷۲٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401876359/paris-saint-germain-lens",
+     "analysis": "لانس با ۲۰ امتیاز از ۱۴ بازی (رتبهٔ ۱۰، ۲۵ گل زده و ۲۰ خورده) میزبان پاریس سن‌ژرمن (۳۵ امتیاز، رتبهٔ ۱) است؛ فرم پنج بازی اخیر: لانس WWWLW و پاریس سن‌ژرمن DWWDW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۲۰٪، ۲۱٪ و ۶۰٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی پاریس سن‌ژرمن» با اطمینان ۷۲٪.",
      "kind": "live",
      "done": false
     },
@@ -3708,18 +3634,18 @@
      "timeISO": "2027-01-03T20:00:00Z",
      "dateKey": "2027-01-03",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/90.png"
+      "icons/teams/85.png",
+      "icons/teams/90.png"
      ],
      "home": {
       "id": "85",
       "name": "سلتاویگو",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png"
+      "logo": "icons/teams/85.png"
      },
      "away": {
       "id": "90",
       "name": "دپورتیوو لاکرونیا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png"
+      "logo": "icons/teams/90.png"
      },
      "pick": {
       "type": "dc_home",
@@ -3790,11 +3716,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لالیگا • برد یا تساوی سلتاویگو ۷۱٪ • نتیجه ۱-۱ • زیر ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "سلتاویگو با ۱۴ امتیاز از ۱۷ بازی (رتبهٔ ۱۷، ۱۴ گل زده و ۲۱ خورده) میزبان دپورتیوو لاکرونیا (۱۹ امتیاز، رتبهٔ ۱۳) است؛ فرم پنج بازی اخیر: سلتاویگو LDDLL و دپورتیوو لاکرونیا LWDWW. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۴۹٪، ۲۷٪ و ۲۴٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی سلتاویگو» با اطمینان ۷۱٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401882755/deportivo-celta-vigo",
+     "analysis": "سلتاویگو با ۱۴ امتیاز از ۱۷ بازی (رتبهٔ ۱۷، ۱۴ گل زده و ۲۱ خورده) میزبان دپورتیوو لاکرونیا (۱۹ امتیاز، رتبهٔ ۱۳) است؛ فرم پنج بازی اخیر: سلتاویگو LDDLL و دپورتیوو لاکرونیا LWDWW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۴۹٪، ۲۷٪ و ۲۴٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی سلتاویگو» با اطمینان ۷۱٪.",
      "kind": "live",
      "done": false
     }
@@ -3815,18 +3739,18 @@
      "timeISO": "2027-01-04T20:00:00Z",
      "dateKey": "2027-01-04",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/96.png"
+      "icons/teams/244.png",
+      "icons/teams/96.png"
      ],
      "home": {
       "id": "244",
       "name": "رئال بتیس",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png"
+      "logo": "icons/teams/244.png"
      },
      "away": {
       "id": "96",
       "name": "آلاوس",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png"
+      "logo": "icons/teams/96.png"
      },
      "pick": {
       "type": "dc_home",
@@ -3897,11 +3821,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": "DraftKings",
      "marketTotalLine": 2.5,
      "line": "لالیگا • برد یا تساوی رئال بتیس ۷۲٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "رئال بتیس با ۳۱ امتیاز از ۱۷ بازی (رتبهٔ ۴، ۲۹ گل زده و ۲۵ خورده) میزبان آلاوس (۲۴ امتیاز، رتبهٔ ۹) است؛ فرم پنج بازی اخیر: رئال بتیس LWDDW و آلاوس WWDDW. ضریب بازار (DraftKings) شانس برد خانگی، تساوی و برد مهمان را ۵۷٪، ۲۳٪ و ۲۰٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی رئال بتیس» با اطمینان ۷۲٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401882756/alaves-real-betis",
+     "analysis": "رئال بتیس با ۳۱ امتیاز از ۱۷ بازی (رتبهٔ ۴، ۲۹ گل زده و ۲۵ خورده) میزبان آلاوس (۲۴ امتیاز، رتبهٔ ۹) است؛ فرم پنج بازی اخیر: رئال بتیس LWDDW و آلاوس WWDDW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۵۷٪، ۲۳٪ و ۲۰٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی رئال بتیس» با اطمینان ۷۲٪.",
      "kind": "live",
      "done": false
     }
@@ -3922,18 +3844,18 @@
      "timeISO": "2027-01-05T17:30:00Z",
      "dateKey": "2027-01-05",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png"
+      "icons/teams/3263.png",
+      "icons/teams/4007.png"
      ],
      "home": {
       "id": "3263",
       "name": "جنوا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png"
+      "logo": "icons/teams/3263.png"
      },
      "away": {
       "id": "4007",
       "name": "مونزا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png"
+      "logo": "icons/teams/4007.png"
      },
      "pick": {
       "type": "dc_away",
@@ -4004,11 +3926,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": "DraftKings",
      "marketTotalLine": 2.5,
      "line": "سری آ • برد یا تساوی مونزا ۶۳٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "جنوا با ۱۷ امتیاز از ۱۶ بازی (رتبهٔ ۱۴، ۱۵ گل زده و ۲۷ خورده) میزبان مونزا (۱۹ امتیاز، رتبهٔ ۱۲) است؛ فرم پنج بازی اخیر: جنوا LLDLL و مونزا WWWLW. ضریب بازار (DraftKings) شانس برد خانگی، تساوی و برد مهمان را ۴۰٪، ۲۹٪ و ۳۱٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی مونزا» با اطمینان ۶۳٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401875126/monza-genoa",
+     "analysis": "جنوا با ۱۷ امتیاز از ۱۶ بازی (رتبهٔ ۱۴، ۱۵ گل زده و ۲۷ خورده) میزبان مونزا (۱۹ امتیاز، رتبهٔ ۱۲) است؛ فرم پنج بازی اخیر: جنوا LLDLL و مونزا WWWLW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۴۰٪، ۲۹٪ و ۳۱٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی مونزا» با اطمینان ۶۳٪.",
      "kind": "live",
      "done": false
     },
@@ -4021,18 +3941,18 @@
      "timeISO": "2027-01-05T17:30:00Z",
      "dateKey": "2027-01-05",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/104.png"
+      "icons/teams/17530.png",
+      "icons/teams/104.png"
      ],
      "home": {
       "id": "17530",
       "name": "ونتزیا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png"
+      "logo": "icons/teams/17530.png"
      },
      "away": {
       "id": "104",
       "name": "رم",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png"
+      "logo": "icons/teams/104.png"
      },
      "pick": {
       "type": "dc_away",
@@ -4103,11 +4023,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "سری آ • برد یا تساوی رم ۸۲٪ • نتیجه ۰-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "ونتزیا با ۱۱ امتیاز از ۱۶ بازی (رتبهٔ ۱۹، ۱۱ گل زده و ۲۸ خورده) میزبان رم (۳۳ امتیاز، رتبهٔ ۴) است؛ فرم پنج بازی اخیر: ونتزیا LDWDL و رم LLDLW. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۱۷٪، ۲۱٪ و ۶۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی رم» با اطمینان ۸۲٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401875099/as-roma-venezia",
+     "analysis": "ونتزیا با ۱۱ امتیاز از ۱۶ بازی (رتبهٔ ۱۹، ۱۱ گل زده و ۲۸ خورده) میزبان رم (۳۳ امتیاز، رتبهٔ ۴) است؛ فرم پنج بازی اخیر: ونتزیا LDWDL و رم LLDLW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۱۷٪، ۲۱٪ و ۶۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی رم» با اطمینان ۸۲٪.",
      "kind": "live",
      "done": false
     },
@@ -4120,18 +4038,18 @@
      "timeISO": "2027-01-05T19:30:00Z",
      "dateKey": "2027-01-05",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+      "icons/teams/359.png",
+      "icons/teams/337.png"
      ],
      "home": {
       "id": "359",
       "name": "آرسنال",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png"
+      "logo": "icons/teams/359.png"
      },
      "away": {
       "id": "337",
       "name": "برنتفورد",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+      "logo": "icons/teams/337.png"
      },
      "pick": {
       "type": "dc_home",
@@ -4202,11 +4120,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": "DraftKings",
      "marketTotalLine": 2.5,
      "line": "لیگ برتر انگلیس • برد یا تساوی آرسنال ۷۶٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "آرسنال با ۴۱ امتیاز از ۱۸ بازی (رتبهٔ ۱، ۳۱ گل زده و ۱۶ خورده) میزبان برنتفورد (۲۹ امتیاز، رتبهٔ ۶) است؛ فرم پنج بازی اخیر: آرسنال WDWWL و برنتفورد WDLWD. ضریب بازار (DraftKings) شانس برد خانگی، تساوی و برد مهمان را ۶۲٪، ۲۱٪ و ۱۷٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی آرسنال» با اطمینان ۷۶٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401879177/brentford-arsenal",
+     "analysis": "آرسنال با ۴۱ امتیاز از ۱۸ بازی (رتبهٔ ۱، ۳۱ گل زده و ۱۶ خورده) میزبان برنتفورد (۲۹ امتیاز، رتبهٔ ۶) است؛ فرم پنج بازی اخیر: آرسنال WDWWL و برنتفورد WDLWD. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۶۲٪، ۲۱٪ و ۱۷٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی آرسنال» با اطمینان ۷۶٪.",
      "kind": "live",
      "done": false
     },
@@ -4219,18 +4135,18 @@
      "timeISO": "2027-01-05T19:30:00Z",
      "dateKey": "2027-01-05",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/349.png"
+      "icons/teams/331.png",
+      "icons/teams/349.png"
      ],
      "home": {
       "id": "331",
       "name": "برایتون",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png"
+      "logo": "icons/teams/331.png"
      },
      "away": {
       "id": "349",
       "name": "بورنموث",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png"
+      "logo": "icons/teams/349.png"
      },
      "pick": {
       "type": "dc_home",
@@ -4301,11 +4217,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لیگ برتر انگلیس • برد یا تساوی برایتون ۸۲٪ • نتیجه ۱-۰ • بالای ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "برایتون با ۳۴ امتیاز از ۱۸ بازی (رتبهٔ ۳، ۳۷ گل زده و ۱۲ خورده) میزبان بورنموث (۲۶ امتیاز، رتبهٔ ۱۰) است؛ فرم پنج بازی اخیر: برایتون DWWDW و بورنموث WLDLL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۵۵٪، ۲۳٪ و ۲۲٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی برایتون» با اطمینان ۸۲٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401879176/afc-bournemouth-brighton-hove-albion",
+     "analysis": "برایتون با ۳۴ امتیاز از ۱۸ بازی (رتبهٔ ۳، ۳۷ گل زده و ۱۲ خورده) میزبان بورنموث (۲۶ امتیاز، رتبهٔ ۱۰) است؛ فرم پنج بازی اخیر: برایتون DWWDW و بورنموث WLDLL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۵۵٪، ۲۳٪ و ۲۲٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی برایتون» با اطمینان ۸۲٪.",
      "kind": "live",
      "done": false
     },
@@ -4318,18 +4232,18 @@
      "timeISO": "2027-01-05T19:30:00Z",
      "dateKey": "2027-01-05",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/362.png"
+      "icons/teams/368.png",
+      "icons/teams/362.png"
      ],
      "home": {
       "id": "368",
       "name": "اورتون",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+      "logo": "icons/teams/368.png"
      },
      "away": {
       "id": "362",
       "name": "استون ویلا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png"
+      "logo": "icons/teams/362.png"
      },
      "pick": {
       "type": "dc_away",
@@ -4400,11 +4314,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لیگ برتر انگلیس • برد یا تساوی استون ویلا ۶۶٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "اورتون با ۱۹ امتیاز از ۱۸ بازی (رتبهٔ ۱۴، ۱۸ گل زده و ۲۵ خورده) میزبان استون ویلا (۲۸ امتیاز، رتبهٔ ۸) است؛ فرم پنج بازی اخیر: اورتون DLLWL و استون ویلا LWWWD. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۳۴٪، ۲۷٪ و ۳۹٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی استون ویلا» با اطمینان ۶۶٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401879174/aston-villa-everton",
+     "analysis": "اورتون با ۱۹ امتیاز از ۱۸ بازی (رتبهٔ ۱۴، ۱۸ گل زده و ۲۵ خورده) میزبان استون ویلا (۲۸ امتیاز، رتبهٔ ۸) است؛ فرم پنج بازی اخیر: اورتون DLLWL و استون ویلا LWWWD. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۳۴٪، ۲۷٪ و ۳۹٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی استون ویلا» با اطمینان ۶۶٪.",
      "kind": "live",
      "done": false
     },
@@ -4417,18 +4329,18 @@
      "timeISO": "2027-01-05T19:30:00Z",
      "dateKey": "2027-01-05",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/306.png"
+      "icons/teams/393.png",
+      "icons/teams/306.png"
      ],
      "home": {
       "id": "393",
       "name": "ناتینگهام فارست",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png"
+      "logo": "icons/teams/393.png"
      },
      "away": {
       "id": "306",
       "name": "هال سیتی",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png"
+      "logo": "icons/teams/306.png"
      },
      "pick": {
       "type": "dc_home",
@@ -4499,11 +4411,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لیگ برتر انگلیس • برد یا تساوی ناتینگهام فارست ۷۳٪ • نتیجه ۱-۱ • زیر ۲٫۵ گل • گل هر دو: نه",
-     "analysis": "ناتینگهام فارست با ۱۹ امتیاز از ۱۸ بازی (رتبهٔ ۱۳، ۱۹ گل زده و ۲۵ خورده) میزبان هال سیتی (۲۵ امتیاز، رتبهٔ ۱۱) است؛ فرم پنج بازی اخیر: ناتینگهام فارست DLWDD و هال سیتی LDLWW. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۶۰٪، ۲۳٪ و ۱۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی ناتینگهام فارست» با اطمینان ۷۳٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401879169/hull-city-nottingham-forest",
+     "analysis": "ناتینگهام فارست با ۱۹ امتیاز از ۱۸ بازی (رتبهٔ ۱۳، ۱۹ گل زده و ۲۵ خورده) میزبان هال سیتی (۲۵ امتیاز، رتبهٔ ۱۱) است؛ فرم پنج بازی اخیر: ناتینگهام فارست DLWDD و هال سیتی LDLWW. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۶۰٪، ۲۳٪ و ۱۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی ناتینگهام فارست» با اطمینان ۷۳٪.",
      "kind": "live",
      "done": false
     },
@@ -4516,18 +4426,18 @@
      "timeISO": "2027-01-05T19:45:00Z",
      "dateKey": "2027-01-05",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/109.png"
+      "icons/teams/103.png",
+      "icons/teams/109.png"
      ],
      "home": {
       "id": "103",
       "name": "میلان",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png"
+      "logo": "icons/teams/103.png"
      },
      "away": {
       "id": "109",
       "name": "فیورنتینا",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png"
+      "logo": "icons/teams/109.png"
      },
      "pick": {
       "type": "dc_home",
@@ -4598,11 +4508,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "سری آ • برد یا تساوی میلان ۸۳٪ • نتیجه ۲-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "میلان با ۳۵ امتیاز از ۱۶ بازی (رتبهٔ ۳، ۳۲ گل زده و ۱۶ خورده) میزبان فیورنتینا (۱۲ امتیاز، رتبهٔ ۱۷) است؛ فرم پنج بازی اخیر: میلان DDWWW و فیورنتینا LWLWL. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۵۳٪، ۲۴٪ و ۲۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی میلان» با اطمینان ۸۳٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401875034/fiorentina-ac-milan",
+     "analysis": "میلان با ۳۵ امتیاز از ۱۶ بازی (رتبهٔ ۳، ۳۲ گل زده و ۱۶ خورده) میزبان فیورنتینا (۱۲ امتیاز، رتبهٔ ۱۷) است؛ فرم پنج بازی اخیر: میلان DDWWW و فیورنتینا LWLWL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۵۳٪، ۲۴٪ و ۲۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی میلان» با اطمینان ۸۳٪.",
      "kind": "live",
      "done": false
     },
@@ -4615,18 +4523,18 @@
      "timeISO": "2027-01-05T20:15:00Z",
      "dateKey": "2027-01-05",
      "coins": [
-      "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-      "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+      "icons/teams/366.png",
+      "icons/teams/364.png"
      ],
      "home": {
       "id": "366",
       "name": "ساندرلند",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+      "logo": "icons/teams/366.png"
      },
      "away": {
       "id": "364",
       "name": "لیورپول",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+      "logo": "icons/teams/364.png"
      },
      "pick": {
       "type": "dc_away",
@@ -4697,11 +4605,9 @@
       }
      },
      "basis": "market",
-     "marketProvider": null,
      "marketTotalLine": 2.5,
      "line": "لیگ برتر انگلیس • برد یا تساوی لیورپول ۷۶٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
-     "analysis": "ساندرلند با ۱۷ امتیاز از ۱۸ بازی (رتبهٔ ۱۶، ۱۶ گل زده و ۲۷ خورده) میزبان لیورپول (۳۳ امتیاز، رتبهٔ ۴) است؛ فرم پنج بازی اخیر: ساندرلند LWDLD و لیورپول WDWWD. ضریب بازار (بوک‌میکر) شانس برد خانگی، تساوی و برد مهمان را ۲۰٪، ۲۴٪ و ۵۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لیورپول» با اطمینان ۷۶٪.",
-     "link": "https://www.espn.com/soccer/match/_/gameId/401878727/liverpool-sunderland",
+     "analysis": "ساندرلند با ۱۷ امتیاز از ۱۸ بازی (رتبهٔ ۱۶، ۱۶ گل زده و ۲۷ خورده) میزبان لیورپول (۳۳ امتیاز، رتبهٔ ۴) است؛ فرم پنج بازی اخیر: ساندرلند LWDLD و لیورپول WDWWD. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۲۰٪، ۲۴٪ و ۵۶٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لیورپول» با اطمینان ۷۶٪.",
      "kind": "live",
      "done": false
     }
@@ -4717,10 +4623,9 @@
    "prob": 0.8388,
    "line": "تولوز – آنژه • شنبه ۲۳:۳۰",
    "coins": [
-    "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
-    "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png"
+    "icons/teams/179.png",
+    "icons/teams/7868.png"
    ],
-   "link": "https://www.espn.com/soccer/match/_/gameId/401876361/angers-toulouse",
    "leagueFa": "لوشامپیونه",
    "leagueId": "fra.1"
   },
@@ -4732,10 +4637,9 @@
    "prob": 0.8309,
    "line": "برایتون – منچستریونایتد • شنبه ۱۶:۰۰",
    "coins": [
-    "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-    "https://a.espncdn.com/i/teamlogos/soccer/500/360.png"
+    "icons/teams/331.png",
+    "icons/teams/360.png"
    ],
-   "link": "https://www.espn.com/soccer/match/_/gameId/401878728/manchester-united-brighton-hove-albion",
    "leagueFa": "لیگ برتر انگلیس",
    "leagueId": "eng.1"
   },
@@ -4747,10 +4651,9 @@
    "prob": 0.8307,
    "line": "رئال مادرید – ختافه • یکشنبه ۱۸:۴۵",
    "coins": [
-    "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
-    "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png"
+    "icons/teams/86.png",
+    "icons/teams/2922.png"
    ],
-   "link": "https://www.espn.com/soccer/match/_/gameId/401882749/getafe-real-madrid",
    "leagueFa": "لالیگا",
    "leagueId": "esp.1"
   }
@@ -4837,8 +4740,8 @@
     "timeISO": "2026-12-30T19:30:00Z",
     "dateKey": "2026-12-30",
     "coins": [
-     "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-     "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+     "icons/teams/388.png",
+     "icons/teams/337.png"
     ],
     "pick": {
      "type": "dc_away",
@@ -4862,9 +4765,8 @@
      "exactHit": false
     },
     "basis": "model_only",
-    "analysis": "کاونتری سیتی با ۱۶ امتیاز از ۱۷ بازی (رتبهٔ ۱۷، ۱۸ گل زده و ۳۷ خورده) میزبان برنتفورد (۲۶ امتیاز، رتبهٔ ۶) است؛ فرم پنج بازی اخیر: کاونتری سیتی LDLL و برنتفورد DLWD. برای این بازی ضریب بازار در ESPN موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی برنتفورد» با اطمینان ۷۸٪.",
-    "kind": "backtest",
-    "link": "https://www.espn.com/soccer/match/_/gameId/401878730/brentford-coventry-city"
+    "analysis": "کاونتری سیتی با ۱۶ امتیاز از ۱۷ بازی (رتبهٔ ۱۷، ۱۸ گل زده و ۳۷ خورده) میزبان برنتفورد (۲۶ امتیاز، رتبهٔ ۶) است؛ فرم پنج بازی اخیر: کاونتری سیتی LDLL و برنتفورد DLWD. برای این بازی شاخص بازار موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی برنتفورد» با اطمینان ۷۸٪.",
+    "kind": "backtest"
    },
    {
     "id": "401879193",
@@ -4875,8 +4777,8 @@
     "timeISO": "2026-12-30T19:30:00Z",
     "dateKey": "2026-12-30",
     "coins": [
-     "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-     "https://a.espncdn.com/i/teamlogos/soccer/500/349.png"
+     "icons/teams/384.png",
+     "icons/teams/349.png"
     ],
     "pick": {
      "type": "dc_home",
@@ -4900,9 +4802,8 @@
      "exactHit": false
     },
     "basis": "model_only",
-    "analysis": "کریستال پالاس با ۱۳ امتیاز از ۱۷ بازی (رتبهٔ ۱۹، ۲۳ گل زده و ۳۹ خورده) میزبان بورنموث (۲۳ امتیاز، رتبهٔ ۱۰) است؛ فرم پنج بازی اخیر: کریستال پالاس DDWW و بورنموث LDLL. برای این بازی ضریب بازار در ESPN موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی کریستال پالاس» با اطمینان ۶۲٪.",
-    "kind": "backtest",
-    "link": "https://www.espn.com/soccer/match/_/gameId/401879193/afc-bournemouth-crystal-palace"
+    "analysis": "کریستال پالاس با ۱۳ امتیاز از ۱۷ بازی (رتبهٔ ۱۹، ۲۳ گل زده و ۳۹ خورده) میزبان بورنموث (۲۳ امتیاز، رتبهٔ ۱۰) است؛ فرم پنج بازی اخیر: کریستال پالاس DDWW و بورنموث LDLL. برای این بازی شاخص بازار موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی کریستال پالاس» با اطمینان ۶۲٪.",
+    "kind": "backtest"
    },
    {
     "id": "401879191",
@@ -4913,8 +4814,8 @@
     "timeISO": "2026-12-30T19:30:00Z",
     "dateKey": "2026-12-30",
     "coins": [
-     "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
-     "https://a.espncdn.com/i/teamlogos/soccer/500/359.png"
+     "icons/teams/370.png",
+     "icons/teams/359.png"
     ],
     "pick": {
      "type": "dc_away",
@@ -4938,9 +4839,8 @@
      "exactHit": false
     },
     "basis": "model_only",
-    "analysis": "فولام با ۱۳ امتیاز از ۱۷ بازی (رتبهٔ ۱۸، ۱۵ گل زده و ۲۷ خورده) میزبان آرسنال (۳۸ امتیاز، رتبهٔ ۱) است؛ فرم پنج بازی اخیر: فولام LLLD و آرسنال DWWL. برای این بازی ضریب بازار در ESPN موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی آرسنال» با اطمینان ۷۷٪.",
-    "kind": "backtest",
-    "link": "https://www.espn.com/soccer/match/_/gameId/401879191/arsenal-fulham"
+    "analysis": "فولام با ۱۳ امتیاز از ۱۷ بازی (رتبهٔ ۱۸، ۱۵ گل زده و ۲۷ خورده) میزبان آرسنال (۳۸ امتیاز، رتبهٔ ۱) است؛ فرم پنج بازی اخیر: فولام LLLD و آرسنال DWWL. برای این بازی شاخص بازار موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی آرسنال» با اطمینان ۷۷٪.",
+    "kind": "backtest"
    },
    {
     "id": "401879188",
@@ -4951,8 +4851,8 @@
     "timeISO": "2026-12-30T19:30:00Z",
     "dateKey": "2026-12-30",
     "coins": [
-     "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-     "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+     "icons/teams/360.png",
+     "icons/teams/366.png"
     ],
     "pick": {
      "type": "dc_home",
@@ -4976,9 +4876,8 @@
      "exactHit": false
     },
     "basis": "model_only",
-    "analysis": "منچستریونایتد با ۱۴ امتیاز از ۱۷ بازی (رتبهٔ ۱۵، ۲۳ گل زده و ۳۵ خورده) میزبان ساندرلند (۱۷ امتیاز، رتبهٔ ۱۶) است؛ فرم پنج بازی اخیر: منچستریونایتد WLLD و ساندرلند WDLD. برای این بازی ضریب بازار در ESPN موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی منچستریونایتد» با اطمینان ۷۲٪.",
-    "kind": "backtest",
-    "link": "https://www.espn.com/soccer/match/_/gameId/401879188/sunderland-manchester-united"
+    "analysis": "منچستریونایتد با ۱۴ امتیاز از ۱۷ بازی (رتبهٔ ۱۵، ۲۳ گل زده و ۳۵ خورده) میزبان ساندرلند (۱۷ امتیاز، رتبهٔ ۱۶) است؛ فرم پنج بازی اخیر: منچستریونایتد WLLD و ساندرلند WDLD. برای این بازی شاخص بازار موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی منچستریونایتد» با اطمینان ۷۲٪.",
+    "kind": "backtest"
    },
    {
     "id": "401879187",
@@ -4989,8 +4888,8 @@
     "timeISO": "2026-12-30T19:30:00Z",
     "dateKey": "2026-12-30",
     "coins": [
-     "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
-     "https://a.espncdn.com/i/teamlogos/soccer/500/393.png"
+     "icons/teams/361.png",
+     "icons/teams/393.png"
     ],
     "pick": {
      "type": "dc_home",
@@ -5014,9 +4913,8 @@
      "exactHit": false
     },
     "basis": "model_only",
-    "analysis": "نیوکاسل یونایتد با ۲۵ امتیاز از ۱۷ بازی (رتبهٔ ۹، ۲۶ گل زده و ۲۳ خورده) میزبان ناتینگهام فارست (۱۸ امتیاز، رتبهٔ ۱۳) است؛ فرم پنج بازی اخیر: نیوکاسل یونایتد LWWL و ناتینگهام فارست LWDD. برای این بازی ضریب بازار در ESPN موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی نیوکاسل یونایتد» با اطمینان ۷۹٪.",
-    "kind": "backtest",
-    "link": "https://www.espn.com/soccer/match/_/gameId/401879187/nottingham-forest-newcastle-united"
+    "analysis": "نیوکاسل یونایتد با ۲۵ امتیاز از ۱۷ بازی (رتبهٔ ۹، ۲۶ گل زده و ۲۳ خورده) میزبان ناتینگهام فارست (۱۸ امتیاز، رتبهٔ ۱۳) است؛ فرم پنج بازی اخیر: نیوکاسل یونایتد LWWL و ناتینگهام فارست LWDD. برای این بازی شاخص بازار موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی نیوکاسل یونایتد» با اطمینان ۷۹٪.",
+    "kind": "backtest"
    },
    {
     "id": "401879194",
@@ -5027,8 +4925,8 @@
     "timeISO": "2026-12-30T20:15:00Z",
     "dateKey": "2026-12-30",
     "coins": [
-     "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-     "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+     "icons/teams/362.png",
+     "icons/teams/364.png"
     ],
     "pick": {
      "type": "dc_home",
@@ -5052,9 +4950,8 @@
      "exactHit": false
     },
     "basis": "model_only",
-    "analysis": "استون ویلا با ۲۸ امتیاز از ۱۷ بازی (رتبهٔ ۸، ۳۱ گل زده و ۲۳ خورده) میزبان لیورپول (۳۰ امتیاز، رتبهٔ ۴) است؛ فرم پنج بازی اخیر: استون ویلا WWWD و لیورپول DWWD. برای این بازی ضریب بازار در ESPN موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی استون ویلا» با اطمینان ۷۰٪.",
-    "kind": "backtest",
-    "link": "https://www.espn.com/soccer/match/_/gameId/401879194/liverpool-aston-villa"
+    "analysis": "استون ویلا با ۲۸ امتیاز از ۱۷ بازی (رتبهٔ ۸، ۳۱ گل زده و ۲۳ خورده) میزبان لیورپول (۳۰ امتیاز، رتبهٔ ۴) است؛ فرم پنج بازی اخیر: استون ویلا WWWD و لیورپول DWWD. برای این بازی شاخص بازار موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی استون ویلا» با اطمینان ۷۰٪.",
+    "kind": "backtest"
    },
    {
     "id": "401879189",
@@ -5065,8 +4962,8 @@
     "timeISO": "2026-12-30T20:15:00Z",
     "dateKey": "2026-12-30",
     "coins": [
-     "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-     "https://a.espncdn.com/i/teamlogos/soccer/500/363.png"
+     "icons/teams/373.png",
+     "icons/teams/363.png"
     ],
     "pick": {
      "type": "dc_away",
@@ -5090,9 +4987,8 @@
      "exactHit": false
     },
     "basis": "model_only",
-    "analysis": "ایپسویچ تاون با ۱۳ امتیاز از ۱۷ بازی (رتبهٔ ۲۰، ۱۸ گل زده و ۳۵ خورده) میزبان چلسی (۲۶ امتیاز، رتبهٔ ۷) است؛ فرم پنج بازی اخیر: ایپسویچ تاون DLLL و چلسی WLDW. برای این بازی ضریب بازار در ESPN موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی چلسی» با اطمینان ۷۱٪.",
-    "kind": "backtest",
-    "link": "https://www.espn.com/soccer/match/_/gameId/401879189/chelsea-ipswich-town"
+    "analysis": "ایپسویچ تاون با ۱۳ امتیاز از ۱۷ بازی (رتبهٔ ۲۰، ۱۸ گل زده و ۳۵ خورده) میزبان چلسی (۲۶ امتیاز، رتبهٔ ۷) است؛ فرم پنج بازی اخیر: ایپسویچ تاون DLLL و چلسی WLDW. برای این بازی شاخص بازار موجود نبود؛ پیش‌بینی فقط بر پایهٔ مدل آماری است. انتخاب اصلی مدل: «برد یا تساوی چلسی» با اطمینان ۷۱٪.",
+    "kind": "backtest"
    }
   ]
  },
