@@ -775,10 +775,15 @@ html[data-theme="light"] .lf-chip.active { color: #022c1d; }
 @media (max-width: 820px) {
   .wrap { width: min(1180px, 100% - 24px); }
   .hero-card { padding: 20px 18px 18px; border-radius: 24px; }
-  .hero-body { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
-  .conf-ring { width: 84px; height: 84px; }
-  .conf-ring .ring-text strong { font-size: 1.15rem; }
-  .hero-pick-label { font-size: 1.55rem; }
+  .hero-body { flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .hero-body > div { flex: 1 1 0; min-width: 0; }
+  .conf-ring { width: 74px; height: 74px; }
+  .conf-ring .ring-text strong { font-size: 1.02rem; }
+  .conf-ring .ring-text small { font-size: 0.55rem; }
+  .hero-pick-label { font-size: 1.4rem; }
+  .hero-top { gap: 8px; }
+  .hero-day { font-size: 0.7rem; padding: 4px 9px; }
+  .hero-league { font-size: 0.78rem; }
   .record-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .record-card { padding: 16px 16px; }
   .record-value { font-size: 2.1rem; }
@@ -786,7 +791,7 @@ html[data-theme="light"] .lf-chip.active { color: #022c1d; }
   .match-list { grid-template-columns: 1fr; }
   .builder-grid { grid-template-columns: 1fr; }
   .hero-team img { width: 46px; height: 46px; }
-  .hero-team span { font-size: 0.96rem; }
+  .hero-team span { font-size: 0.94rem; }
   .modal { padding: 0; align-items: flex-end; }
   .modal-sheet {
     width: 100%; max-height: 92vh; border-radius: 24px 24px 0 0;
