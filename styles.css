@@ -791,6 +791,136 @@ html[data-theme="light"] .by-hellboy { color: #c2410c; border-color: rgba(194, 6
 .cl-text small { font-size: 0.68rem; color: #FFB347; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .creator-band + .footer { margin-top: 30px; }
 
+/* light theme: keep the gradient pick readable on cream */
+html[data-theme="light"] .hero-pick-label { background: linear-gradient(100deg, #c2410c, #ea580c 55%, #b45309); }
+
+/* Donate card (inside the Hellboy creator card) */
+.donate-card {
+  margin-top: 16px; padding: 14px 14px 16px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 122, 24, 0.26);
+}
+.donate-head { display: flex; align-items: flex-start; gap: 10px; }
+.donate-ico {
+  width: 34px; height: 34px; flex: none; display: grid; place-items: center;
+  border-radius: 11px; background: rgba(255, 122, 24, 0.14);
+  border: 1px solid rgba(255, 122, 24, 0.28); color: #FFB347;
+}
+.donate-ico svg { width: 18px; height: 18px; }
+.donate-title { margin: 0; font-size: 0.95rem; font-weight: 800; color: #ffffff; line-height: 1.5; }
+.donate-title span { color: #FFB347; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.03em; margin-inline-start: 4px; }
+.donate-sub { margin: 2px 0 0; font-size: 0.76rem; color: #a8a299; line-height: 1.75; }
+.donate-sub b { color: #FFB347; font-weight: 700; }
+.donate-body { display: flex; align-items: center; gap: 14px; margin-top: 12px; min-width: 0; }
+.donate-qr {
+  width: 132px; height: 132px; flex: none; border-radius: 14px; background: #ffffff;
+  padding: 5px; object-fit: contain; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.7);
+}
+.donate-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.donate-net { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; color: #FFB347; }
+.donate-net i { width: 6px; height: 6px; border-radius: 50%; background: #FF7A18; flex: none; }
+.donate-addr {
+  display: block; max-width: 100%; padding: 7px 9px; border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.7rem; line-height: 1.7;
+  color: #f4f1ec; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08);
+  word-break: break-all; overflow-wrap: anywhere; text-align: left; user-select: all;
+}
+.donate-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.donate-copy {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 7px 14px; border-radius: 12px; border: 0; cursor: pointer;
+  font-family: inherit; font-size: 0.8rem; font-weight: 800; color: #1b0e02;
+  background: linear-gradient(120deg, #FF7A18, #FFB347);
+  box-shadow: 0 10px 24px -12px rgba(255, 122, 24, 0.7);
+  transition: transform .15s, box-shadow .2s;
+}
+.donate-copy:hover { transform: translateY(-1px); }
+.donate-copy:active { transform: scale(0.98); }
+.donate-copy.copied { background: linear-gradient(120deg, #FFB347, #ffe2b8); }
+.donate-copy svg { width: 15px; height: 15px; }
+.donate-warn { font-size: 0.68rem; color: #8f8a82; }
+
+/* --------------------------------------------------------------------------
+   Membership gate (@hell_coder + Telegram Login Widget)
+   -------------------------------------------------------------------------- */
+.gate-member-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 22px; padding: 8px 12px; border-radius: 14px;
+  background: rgba(255, 122, 24, 0.10); border: 1px solid rgba(255, 122, 24, 0.3);
+  font-size: 0.76rem; color: var(--text-2);
+}
+.gate-member-ok { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.gate-member-ok i { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #FF7A18; box-shadow: 0 0 8px rgba(255, 122, 24, 0.9); }
+.gate-member-ok b { color: var(--text); font-weight: 800; }
+.gate-logout {
+  flex: none; font-family: inherit; font-size: 0.7rem; font-weight: 700; color: #FFB347;
+  background: transparent; border: 1px solid rgba(255, 122, 24, 0.35);
+  border-radius: 999px; padding: 3px 11px; min-height: 28px; cursor: pointer;
+  transition: background .2s;
+}
+.gate-logout:hover { background: rgba(255, 122, 24, 0.14); }
+
+.gated-zone { position: relative; min-width: 0; }
+.gated-body { min-width: 0; }
+.gated-zone.is-locked .gated-body {
+  filter: blur(7px) saturate(0.75); opacity: 0.5;
+  pointer-events: none; user-select: none; -webkit-user-select: none;
+  max-height: 620px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 97%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 97%);
+}
+.gate-overlay {
+  position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
+  padding: 14px; border-radius: 24px;
+  background: linear-gradient(180deg, rgba(17, 21, 24, 0.18), rgba(17, 21, 24, 0.6));
+}
+.gated-zone.is-locked .gate-overlay { display: flex; }
+.gate-panel {
+  width: min(460px, 100%); max-width: 100%; text-align: center; color: #f4f1ec;
+  background: linear-gradient(165deg, rgba(24, 29, 33, 0.97), rgba(17, 21, 24, 0.97));
+  border: 1px solid rgba(255, 122, 24, 0.42); border-radius: 22px;
+  padding: 20px 18px 18px;
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.gate-panel-modal { margin: 0 auto; }
+.gate-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.68rem; font-weight: 700; color: #FFB347;
+  background: rgba(255, 122, 24, 0.14); border: 1px solid rgba(255, 122, 24, 0.32);
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+}
+.gate-badge svg { width: 12px; height: 12px; flex: none; }
+.gate-title { margin: 10px 0 0; font-size: 1rem; font-weight: 800; line-height: 1.75; color: #ffffff; text-wrap: balance; }
+.gate-title bdi { color: #FFB347; font-weight: 800; direction: ltr; unicode-bidi: isolate; }
+.gate-desc { margin: 6px 0 0; font-size: 0.76rem; color: #b9b3aa; line-height: 1.8; }
+.gate-join {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 46px; margin-top: 14px; padding: 10px 14px;
+  border-radius: 14px; border: 0; cursor: pointer;
+  font-family: inherit; font-size: 0.9rem; font-weight: 800; color: #1b0e02; text-decoration: none;
+  background: linear-gradient(120deg, #FF7A18, #FFB347);
+  box-shadow: 0 14px 30px -14px rgba(255, 122, 24, 0.7);
+  transition: transform .15s, box-shadow .2s;
+}
+.gate-join:hover { text-decoration: none; transform: translateY(-1px); }
+.gate-join svg { width: 17px; height: 17px; flex: none; }
+.gate-or {
+  display: flex; align-items: center; gap: 10px; margin: 12px 0 10px;
+  font-size: 0.7rem; color: #8f8a82; white-space: nowrap;
+}
+.gate-or::before, .gate-or::after { content: ""; height: 1px; flex: 1; background: rgba(255, 255, 255, 0.1); }
+.gate-widget { display: flex; justify-content: center; min-height: 44px; max-width: 100%; overflow: hidden; }
+.gate-widget iframe { max-width: 100%; border: 0; }
+.gate-status { margin: 10px 0 0; font-size: 0.76rem; line-height: 1.7; min-height: 0; color: #b9b3aa; }
+.gate-status:empty { display: none; }
+.gate-status.is-loading { color: #b9b3aa; }
+.gate-status.is-err { color: #ff9c86; font-weight: 700; }
+.gate-status.is-ok { color: #FFB347; font-weight: 700; }
+.gate-logout-link {
+  margin-top: 10px; background: none; border: 0; cursor: pointer;
+  font-family: inherit; font-size: 0.7rem; color: #8f8a82; text-decoration: underline;
+}
+
 /* --------------------------------------------------------------------------
    Modal
    -------------------------------------------------------------------------- */
@@ -1108,6 +1238,19 @@ html[data-theme="light"] .by-hellboy { color: #c2410c; border-color: rgba(194, 6
   .stat-table { font-size: 0.74rem; }
   .stat-table th, .stat-table td { padding: 6px 5px; }
   .modal-actions .ghost-link { width: 100%; justify-content: center; min-height: 46px; }
+
+  /* membership gate + donate */
+  .gated-zone.is-locked .gated-body { max-height: 600px; }
+  .gate-overlay { padding: 10px; border-radius: 18px; }
+  .gate-panel { padding: 16px 14px 14px; border-radius: 18px; }
+  .gate-title { font-size: 0.92rem; line-height: 1.8; }
+  .gate-desc { font-size: 0.72rem; }
+  .gate-join { min-height: 48px; }
+  .gate-member-bar { margin-top: 20px; }
+  .donate-card { padding: 12px 12px 14px; border-radius: 16px; }
+  .donate-body { flex-direction: column; align-items: stretch; gap: 10px; }
+  .donate-qr { width: 150px; height: 150px; align-self: center; }
+  .donate-copy { min-height: 44px; }
 }
 
 @media (max-width: 480px) {
@@ -1116,6 +1259,8 @@ html[data-theme="light"] .by-hellboy { color: #c2410c; border-color: rgba(194, 6
   .cl-text { flex-direction: row; align-items: baseline; gap: 8px; flex: 1; }
   .cl-text b { font-size: 0.82rem; }
   .cl-text small { font-size: 0.72rem; }
+  .donate-title { font-size: 0.9rem; }
+  .donate-addr { font-size: 0.66rem; }
 }
 
 @media (max-width: 420px) {

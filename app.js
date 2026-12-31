@@ -18,11 +18,18 @@
     league: 'all',
     mixSelection: [],
     lastFocus: null,
+    gate: { member: false, token: null, user: null, statusKind: '', statusMsg: '', pendingOpen: null },
   };
 
   const LEAGUE_ORDER = ['eng.1', 'esp.1', 'ita.1', 'fra.1', 'ger.1', 'uefa.champions'];
   const CONF_HIGH = 82;
   const CONF_MID = 70;
+
+  /* membership gate (@hell_coder) + donate */
+  const GATE_API = 'https://vtthwasfqv77sx37a2nqqarr4m.srv.us';
+  const GATE_TOKEN_KEY = 'fp-gate-token';
+  const DONATE_ADDRESS = '0x9193975EBa38d01A639dCa9202E224153D51949F';
+  let copyDonateTimer = null;
 
   const confClass = (c) => (c >= CONF_HIGH ? 'high' : c >= CONF_MID ? 'mid' : 'low');
 
@@ -41,6 +48,217 @@
     const y = state.data.yesterday;
     if (y) for (const m of y.matches) if (m.id === id) return { match: m, day: y, isResult: true };
     return null;
+  }
+
+  /* ------------------------------------------------------------------ gate -- */
+  function gatePanelHTML() {
+    return `
+      <span class="gate-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        ویژهٔ اعضای @hell_coder
+      </span>
+      <h2 class="gate-title">برای دیدن پیش‌بینی‌های کامل و میکس هوشمند، عضو <bdi>@hell_coder</bdi> شو و با تلگرام وارد شو</h2>
+      <p class="gate-desc">اول عضو کانال شو، بعد دکمهٔ ورود با تلگرام را بزن تا عضویتت خودکار تأیید شود.</p>
+      <a class="gate-join" href="https://t.me/hell_coder" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.6 19.9c-.25 1.1-.9 1.37-1.82.85l-5.03-3.7-2.43 2.34c-.27.27-.5.5-1.02.5l.36-5.13L17.98 6.6c.4-.36-.09-.56-.63-.2L6.13 13.5 1.2 11.96c-1.07-.34-1.09-1.07.22-1.59L20.5 2.87c.9-.33 1.68.2 1.4 1.53Z"/></svg>
+        عضویت در @hell_coder
+      </a>
+      <div class="gate-or">یا اگر عضو هستی، با تلگرام وارد شو</div>
+      <div class="gate-widget" data-gate-widget></div>
+      <p class="gate-status" data-gate-status role="status" aria-live="polite"></p>
+      <button class="gate-logout-link" type="button" data-gate-logout hidden>خروج / تغییر حساب</button>`;
+  }
+
+  function mountTelegramWidget(root) {
+    const host = root && root.querySelector('[data-gate-widget]');
+    if (!host) return;
+    host.innerHTML = '';
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://telegram.org/js/telegram-widget.js?22';
+    s.setAttribute('data-telegram-login', 'namira_ipasign_bot');
+    s.setAttribute('data-size', 'large');
+    s.setAttribute('data-radius', '10');
+    s.setAttribute('data-request-access', 'write');
+    s.setAttribute('data-onauth', 'onTelegramAuth(user)');
+    host.appendChild(s);
+  }
+
+  function setGateStatus(kind, msg) {
+    state.gate.statusKind = kind || '';
+    state.gate.statusMsg = msg || '';
+    $$('[data-gate-status]').forEach((el) => {
+      el.textContent = msg || '';
+      el.classList.remove('is-ok', 'is-err', 'is-loading');
+      if (kind) el.classList.add('is-' + kind);
+    });
+  }
+
+  function syncGateLogoutLinks() {
+    const hasToken = !!localStorage.getItem(GATE_TOKEN_KEY);
+    $$('[data-gate-logout]').forEach((b) => { b.hidden = !hasToken; });
+  }
+
+  function applyGate() {
+    const zone = $('#gatedZone');
+    if (!zone) return;
+    const member = !!state.gate.member;
+    zone.classList.toggle('is-locked', !member);
+    const overlay = $('#gateOverlay');
+    if (overlay) overlay.hidden = member;
+    const bar = $('#gateMemberBar');
+    if (bar) bar.hidden = !member;
+    if (!member) {
+      const panel = $('#gatePanel');
+      if (panel && !panel.firstElementChild) {
+        panel.innerHTML = gatePanelHTML();
+        mountTelegramWidget(panel);
+      }
+      if (!state.gate.statusMsg && localStorage.getItem(GATE_TOKEN_KEY)) {
+        setGateStatus('err', 'اول عضو کانال @hell_coder شو و دوباره بزن.');
+      } else {
+        setGateStatus(state.gate.statusKind, state.gate.statusMsg);
+      }
+    } else {
+      $$('[data-gate-status]').forEach((el) => { el.textContent = ''; el.classList.remove('is-ok', 'is-err', 'is-loading'); });
+    }
+    syncGateLogoutLinks();
+  }
+
+  async function verifyTelegramUser(user) {
+    setGateStatus('loading', 'در حال بررسی عضویت…');
+    try {
+      const res = await fetch(GATE_API + '/api/gate/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(user),
+      });
+      let data = null;
+      try { data = await res.json(); } catch (e) { /* non-json */ }
+      if (res.ok && data && data.ok && data.member) {
+        if (data.token) localStorage.setItem(GATE_TOKEN_KEY, data.token);
+        state.gate.member = true;
+        state.gate.token = data.token || state.gate.token;
+        state.gate.user = data.user || user;
+        state.gate.statusKind = '';
+        state.gate.statusMsg = '';
+        applyGate();
+        const pending = state.gate.pendingOpen;
+        state.gate.pendingOpen = null;
+        const modal = $('#modal');
+        if (modal && !modal.hidden) { modal.hidden = true; document.body.style.overflow = ''; }
+        toast('عضویت تأیید شد — خوش آمدی!');
+        if (pending) openModal(pending);
+        return;
+      }
+      if (data && data.token) localStorage.setItem(GATE_TOKEN_KEY, data.token);
+      state.gate.member = false;
+      state.gate.token = (data && data.token) || state.gate.token;
+      state.gate.user = user || null;
+      applyGate();
+      setGateStatus('err', 'اول عضو کانال @hell_coder شو و دوباره بزن.');
+      syncGateLogoutLinks();
+    } catch (e) {
+      setGateStatus('err', 'ارتباط با سرور برقرار نشد؛ چند لحظه بعد دوباره بزن.');
+    }
+  }
+
+  // Telegram Login Widget calls this global function with the signed user payload
+  window.onTelegramAuth = function (user) { verifyTelegramUser(user); };
+
+  async function initGate() {
+    state.gate.member = false;
+    applyGate();
+    const token = localStorage.getItem(GATE_TOKEN_KEY);
+    if (!token) return;
+    state.gate.token = token;
+    try {
+      const res = await fetch(GATE_API + '/api/gate/check?token=' + encodeURIComponent(token), { cache: 'no-store' });
+      let data = null;
+      try { data = await res.json(); } catch (e) { /* non-json */ }
+      if (res.ok && data && data.ok && data.member) {
+        state.gate.member = true;
+        state.gate.user = data.user || null;
+        applyGate();
+      } else if (res.ok && data && data.ok && !data.member) {
+        state.gate.member = false;
+        applyGate();
+        setGateStatus('err', 'عضویت کانالت تأیید نشد — اول عضو @hell_coder شو و دوباره بزن.');
+      } else {
+        localStorage.removeItem(GATE_TOKEN_KEY);
+        state.gate.token = null;
+        applyGate();
+      }
+    } catch (e) {
+      // network hiccup: stay locked, keep the token for the next visit
+    }
+  }
+
+  function gateLogout() {
+    localStorage.removeItem(GATE_TOKEN_KEY);
+    state.gate.member = false;
+    state.gate.token = null;
+    state.gate.user = null;
+    state.gate.statusKind = '';
+    state.gate.statusMsg = '';
+    const modal = $('#modal');
+    if (modal && !modal.hidden) { modal.hidden = true; document.body.style.overflow = ''; }
+    setGateStatus('', '');
+    applyGate();
+    toast('از حساب خارج شدی.');
+  }
+
+  function openGateModal() {
+    const body = $('#modalBody');
+    body.innerHTML = `<div class="gate-panel gate-panel-modal">${gatePanelHTML()}</div>`;
+    const panel = body.firstElementChild;
+    mountTelegramWidget(panel);
+    setGateStatus(state.gate.statusKind, state.gate.statusMsg);
+    syncGateLogoutLinks();
+    const modal = $('#modal');
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    state.lastFocus = document.activeElement;
+    $('.modal-close', modal).focus();
+  }
+
+  async function copyDonateAddress() {
+    const btn = $('#donateCopy');
+    const label = $('#donateCopyLabel');
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(DONATE_ADDRESS);
+        ok = true;
+      }
+    } catch (e) { /* fall back below */ }
+    if (!ok) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = DONATE_ADDRESS;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-100px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, DONATE_ADDRESS.length);
+        ok = document.execCommand('copy');
+        ta.remove();
+      } catch (e) { ok = false; }
+    }
+    if (ok) {
+      if (btn) btn.classList.add('copied');
+      if (label) label.textContent = 'کپی شد ✓';
+      toast('آدرس کیف پول کپی شد');
+      clearTimeout(copyDonateTimer);
+      copyDonateTimer = setTimeout(() => {
+        if (btn) btn.classList.remove('copied');
+        if (label) label.textContent = 'کپی آدرس';
+      }, 2400);
+    } else {
+      toast('کپی نشد؛ آدرس را دستی انتخاب و کپی کن');
+    }
   }
 
   /* --------------------------------------------------------------- theme -- */
@@ -456,6 +674,11 @@
   }
 
   function openModal(id) {
+    if (!state.gate.member) {
+      state.gate.pendingOpen = id;
+      openGateModal();
+      return;
+    }
     const found = findMatch(id);
     if (!found) return;
     const { match: m, day, isResult } = found;
@@ -576,6 +799,7 @@
     if (modal.hidden) return;
     modal.hidden = true;
     document.body.style.overflow = '';
+    state.gate.pendingOpen = null;
     if (state.lastFocus && state.lastFocus.focus) state.lastFocus.focus();
     state.lastFocus = null;
   }
@@ -606,6 +830,9 @@
 
   function bindEvents() {
     document.addEventListener('click', (e) => {
+      const gateOut = e.target.closest('[data-gate-logout]');
+      if (gateOut) { gateLogout(); return; }
+
       const openEl = e.target.closest('[data-open]');
       if (openEl) { openModal(openEl.dataset.open); return; }
 
@@ -649,6 +876,8 @@
     });
 
     $('#themeToggle').addEventListener('click', toggleTheme);
+    const donateBtn = $('#donateCopy');
+    if (donateBtn) donateBtn.addEventListener('click', copyDonateAddress);
     $('#builderClear').addEventListener('click', () => {
       state.mixSelection = [];
       $$('#builderGrid .builder-chip').forEach((c) => { c.classList.remove('selected'); c.setAttribute('aria-pressed', 'false'); });
@@ -670,6 +899,7 @@
       $('#boot').hidden = true;
       $('#app').hidden = false;
       renderAll();
+      initGate();
     } catch (err) {
       console.error(err);
       $('#boot').hidden = true;
