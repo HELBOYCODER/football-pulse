@@ -64,6 +64,8 @@ jobs:
               print(f"- `{k}`: {v}")
           for p in r["problems"]:
               print(f"- ❌ {p}")
+          for w in r.get("warnings", []):
+              print(f"- ⚠️ {w}")
           PY
 
           if [ "${{ steps.check.outputs.ok }}" = "true" ]; then

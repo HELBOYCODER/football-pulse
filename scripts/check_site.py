@@ -11,7 +11,10 @@ Fetches the public site and its core assets, then verifies:
     attempts catch up a delayed cron slot),
   * data/history.json is valid JSON with entries,
   * the homepage really is the MatchPick page (title text present),
-  * https://www.matchpick.us.ci/ answers with a valid TLS certificate.
+  * https://www.matchpick.us.ci/ answers with a valid TLS certificate — a
+    failure here is reported as a WARNING, not an alert: DNS for www is right
+    but GitHub Pages' managed certificate for this project covers the apex
+    only, so the www TLS mismatch is a known GitHub-side limitation.
 
 Cache-busting query strings are appended so GitHub Pages' 10-minute CDN cache
 never returns stale data to the monitor.
@@ -67,6 +70,7 @@ def cache_bust(url: str) -> str:
 
 def check_once(max_age_hours: float) -> dict:
     problems: list[str] = []
+    warnings: list[str] = []
     details: dict = {}
 
     for path in ASSETS:
@@ -120,9 +124,9 @@ def check_once(max_age_hours: float) -> dict:
     status, body, final_url = fetch(cache_bust(WWW))
     details["www"] = f"{status} → {final_url}" if status is not None else body.decode("utf-8", "replace")[:160]
     if status != 200:
-        problems.append(f"https://www.matchpick.us.ci/ → {details['www']}")
+        warnings.append(f"https://www.matchpick.us.ci/ → {details['www']}")
 
-    return {"ok": not problems, "problems": problems, "details": details,
+    return {"ok": not problems, "problems": problems, "warnings": warnings, "details": details,
             "checkedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 
 
@@ -151,6 +155,8 @@ def main() -> int:
         print(f"  {key}: {val}")
     for problem in result["problems"]:
         print(f"  PROBLEM: {problem}", file=sys.stderr)
+    for warning in result.get("warnings", []):
+        print(f"  WARNING: {warning}", file=sys.stderr)
 
     if args.json_path:
         with open(args.json_path, "w", encoding="utf-8") as fh:
