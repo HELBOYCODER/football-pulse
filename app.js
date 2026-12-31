@@ -28,6 +28,7 @@
   /* membership gate (@hell_coder) + donate */
   const GATE_API = 'https://vtthwasfqv77sx37a2nqqarr4m.srv.us';
   const GATE_TOKEN_KEY = 'fp-gate-token';
+  const TG_HANDLE = '\u2066@hell_coder\u2069'; // LTR-isolated handle for Persian sentences
   const DONATE_ADDRESS = '0x9193975EBa38d01A639dCa9202E224153D51949F';
   let copyDonateTimer = null;
 
@@ -55,13 +56,13 @@
     return `
       <span class="gate-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        ویژهٔ اعضای @hell_coder
+        ویژهٔ اعضای <bdi>@hell_coder</bdi>
       </span>
       <h2 class="gate-title">برای دیدن پیش‌بینی‌های کامل و میکس هوشمند، عضو <bdi>@hell_coder</bdi> شو و با تلگرام وارد شو</h2>
       <p class="gate-desc">اول عضو کانال شو، بعد دکمهٔ ورود با تلگرام را بزن تا عضویتت خودکار تأیید شود.</p>
       <a class="gate-join" href="https://t.me/hell_coder" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.6 19.9c-.25 1.1-.9 1.37-1.82.85l-5.03-3.7-2.43 2.34c-.27.27-.5.5-1.02.5l.36-5.13L17.98 6.6c.4-.36-.09-.56-.63-.2L6.13 13.5 1.2 11.96c-1.07-.34-1.09-1.07.22-1.59L20.5 2.87c.9-.33 1.68.2 1.4 1.53Z"/></svg>
-        عضویت در @hell_coder
+        عضویت در <bdi>@hell_coder</bdi>
       </a>
       <div class="gate-or">یا اگر عضو هستی، با تلگرام وارد شو</div>
       <div class="gate-widget" data-gate-widget></div>
@@ -82,6 +83,35 @@
     s.setAttribute('data-request-access', 'write');
     s.setAttribute('data-onauth', 'onTelegramAuth(user)');
     host.appendChild(s);
+  }
+
+  // The Telegram widget script only initialises once per page, so the single mounted
+  // widget iframe is re-parented between the glass overlay and the gate modal.
+  function ensureGateWidgetIn(root) {
+    const panelHost = $('#gatePanel [data-gate-widget]');
+    const dst = root && root.querySelector('[data-gate-widget]');
+    if (!panelHost || !dst || panelHost === dst) return;
+    const move = () => {
+      const frame = panelHost.querySelector('iframe');
+      if (frame) { dst.appendChild(frame); return true; }
+      return false;
+    };
+    if (move()) return;
+    const visible = () => dst.isConnected && dst.getClientRects().length > 0;
+    let tries = 0;
+    const timer = setInterval(() => {
+      tries += 1;
+      if (!visible() || tries > 40) { clearInterval(timer); return; }
+      if (move()) clearInterval(timer);
+    }, 250);
+  }
+
+  function restoreGateWidget() {
+    const panelHost = $('#gatePanel [data-gate-widget]');
+    const modalHost = $('#modalBody [data-gate-widget]');
+    if (!panelHost || !modalHost) return;
+    const frame = modalHost.querySelector('iframe');
+    if (frame) panelHost.appendChild(frame);
   }
 
   function setGateStatus(kind, msg) {
@@ -113,9 +143,12 @@
       if (panel && !panel.firstElementChild) {
         panel.innerHTML = gatePanelHTML();
         mountTelegramWidget(panel);
+      } else if (panel) {
+        const wh = panel.querySelector('[data-gate-widget]');
+        if (wh && !wh.querySelector('iframe, script')) mountTelegramWidget(panel);
       }
       if (!state.gate.statusMsg && localStorage.getItem(GATE_TOKEN_KEY)) {
-        setGateStatus('err', 'اول عضو کانال @hell_coder شو و دوباره بزن.');
+        setGateStatus('err', 'اول عضو کانال ' + TG_HANDLE + ' شو و دوباره بزن.');
       } else {
         setGateStatus(state.gate.statusKind, state.gate.statusMsg);
       }
@@ -145,6 +178,7 @@
         applyGate();
         const pending = state.gate.pendingOpen;
         state.gate.pendingOpen = null;
+        restoreGateWidget();
         const modal = $('#modal');
         if (modal && !modal.hidden) { modal.hidden = true; document.body.style.overflow = ''; }
         toast('عضویت تأیید شد — خوش آمدی!');
@@ -156,7 +190,7 @@
       state.gate.token = (data && data.token) || state.gate.token;
       state.gate.user = user || null;
       applyGate();
-      setGateStatus('err', 'اول عضو کانال @hell_coder شو و دوباره بزن.');
+      setGateStatus('err', 'اول عضو کانال ' + TG_HANDLE + ' شو و دوباره بزن.');
       syncGateLogoutLinks();
     } catch (e) {
       setGateStatus('err', 'ارتباط با سرور برقرار نشد؛ چند لحظه بعد دوباره بزن.');
@@ -183,7 +217,7 @@
       } else if (res.ok && data && data.ok && !data.member) {
         state.gate.member = false;
         applyGate();
-        setGateStatus('err', 'عضویت کانالت تأیید نشد — اول عضو @hell_coder شو و دوباره بزن.');
+        setGateStatus('err', 'عضویت کانالت تأیید نشد — اول عضو ' + TG_HANDLE + ' شو و دوباره بزن.');
       } else {
         localStorage.removeItem(GATE_TOKEN_KEY);
         state.gate.token = null;
@@ -201,6 +235,7 @@
     state.gate.user = null;
     state.gate.statusKind = '';
     state.gate.statusMsg = '';
+    restoreGateWidget();
     const modal = $('#modal');
     if (modal && !modal.hidden) { modal.hidden = true; document.body.style.overflow = ''; }
     setGateStatus('', '');
@@ -212,7 +247,7 @@
     const body = $('#modalBody');
     body.innerHTML = `<div class="gate-panel gate-panel-modal">${gatePanelHTML()}</div>`;
     const panel = body.firstElementChild;
-    mountTelegramWidget(panel);
+    ensureGateWidgetIn(panel);
     setGateStatus(state.gate.statusKind, state.gate.statusMsg);
     syncGateLogoutLinks();
     const modal = $('#modal');
@@ -800,6 +835,7 @@
     modal.hidden = true;
     document.body.style.overflow = '';
     state.gate.pendingOpen = null;
+    restoreGateWidget();
     if (state.lastFocus && state.lastFocus.focus) state.lastFocus.focus();
     state.lastFocus = null;
   }
