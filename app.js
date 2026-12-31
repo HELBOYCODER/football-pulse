@@ -46,8 +46,8 @@
   /* --------------------------------------------------------------- theme -- */
   function initTheme() {
     const saved = localStorage.getItem('fp-theme');
-    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    const theme = saved || (prefersLight ? 'light' : 'dark');
+    // Stadium-dark is the default look; light is one tap away and remembered.
+    const theme = saved === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'light' ? '#eef2f8' : '#05080f');
