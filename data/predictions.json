@@ -1,22 +1,22 @@
 {
  "meta": {
-  "readAt": "2027-01-01T20:20:05Z",
-  "readAtTehran": "2027-01-01 23:50",
-  "todayKey": "2027-01-01",
-  "todayFa": "۱۱ دی",
-  "todayWeekday": "جمعه",
+  "readAt": "2027-01-01T23:05:10Z",
+  "readAtTehran": "2027-01-02 02:35",
+  "todayKey": "2027-01-02",
+  "todayFa": "۱۲ دی",
+  "todayWeekday": "شنبه",
   "modelVersion": "1.0",
   "source": "داده‌های زندهٔ بازی‌ها • مدل آماری ۶۰٪ + شاخص بازار ۴۰٪",
-  "newLive": 0,
+  "newLive": 3,
   "backtested": 0,
   "fetchErrors": [],
   "windowDays": 5
  },
- "total": 55,
+ "total": 58,
  "days": [
   {
    "key": "2027-01-02",
-   "label": "فردا",
+   "label": "امروز",
    "weekday": "شنبه",
    "dateFa": "۱۲ دی",
    "matches": [
@@ -2061,7 +2061,7 @@
   },
   {
    "key": "2027-01-03",
-   "label": "یکشنبه",
+   "label": "فردا",
    "weekday": "یکشنبه",
    "dateFa": "۱۳ دی",
    "matches": [
@@ -5388,16 +5388,329 @@
      "done": false
     }
    ]
+  },
+  {
+   "key": "2027-01-07",
+   "label": "پنجشنبه",
+   "weekday": "پنجشنبه",
+   "dateFa": "۱۷ دی",
+   "matches": [
+    {
+     "id": "401874999",
+     "title": "ساسولو – اودینزه",
+     "leagueId": "ita.1",
+     "leagueFa": "سری آ",
+     "time": "۲۱:۰۰",
+     "timeISO": "2027-01-07T17:30:00Z",
+     "dateKey": "2027-01-07",
+     "coins": [
+      "icons/teams/3997.png",
+      "icons/teams/118.png"
+     ],
+     "home": {
+      "id": "3997",
+      "name": "ساسولو",
+      "logo": "icons/teams/3997.png"
+     },
+     "away": {
+      "id": "118",
+      "name": "اودینزه",
+      "logo": "icons/teams/118.png"
+     },
+     "pick": {
+      "type": "dc_home",
+      "label": "برد یا تساوی ساسولو",
+      "prob": 0.7314,
+      "confidence": 73,
+      "converted": true,
+      "reason": "برد مستقیم ساسولو فقط ۴۹٪ اطمینان داشت (زیر آستانهٔ ۶۵٪)؛ طبق قاعدهٔ مدل به «برد یا تساوی» تبدیل شد."
+     },
+     "score": {
+      "home": 1,
+      "away": 1
+     },
+     "probs": {
+      "home": 0.4905,
+      "draw": 0.241,
+      "away": 0.2686
+     },
+     "modelProbs": {
+      "home": 0.5411,
+      "draw": 0.2174,
+      "away": 0.2415
+     },
+     "marketProbs": {
+      "home": 0.4145,
+      "draw": 0.2763,
+      "away": 0.3091
+     },
+     "overUnder": {
+      "line": 2.5,
+      "over": 0.5778,
+      "under": 0.4222,
+      "pick": "بالای ۲٫۵ گل"
+     },
+     "btts": {
+      "yes": 0.6186,
+      "no": 0.3814,
+      "pick": "بله"
+     },
+     "expectedGoals": {
+      "home": 1.98,
+      "away": 1.26
+     },
+     "form": {
+      "home": "WWLLD",
+      "away": "WLLWD"
+     },
+     "standings": {
+      "home": {
+       "rank": 15,
+       "pts": 15,
+       "gp": 16,
+       "gf": 22,
+       "ga": 34,
+       "w": 4,
+       "d": 3,
+       "l": 9
+      },
+      "away": {
+       "rank": 18,
+       "pts": 12,
+       "gp": 16,
+       "gf": 18,
+       "ga": 33,
+       "w": 3,
+       "d": 3,
+       "l": 10
+      }
+     },
+     "basis": "market",
+     "marketTotalLine": 2.5,
+     "line": "سری آ • برد یا تساوی ساسولو ۷۳٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
+     "analysis": "ساسولو با ۱۵ امتیاز از ۱۶ بازی (رتبهٔ ۱۵، ۲۲ گل زده و ۳۴ خورده) میزبان اودینزه (۱۲ امتیاز، رتبهٔ ۱۸) است؛ فرم پنج بازی اخیر: ساسولو WWLLD و اودینزه WLLWD. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۴۱٪، ۲۸٪ و ۳۱٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی ساسولو» با اطمینان ۷۳٪.",
+     "kind": "live",
+     "done": false
+    },
+    {
+     "id": "401874787",
+     "title": "ناپولی – کالیاری",
+     "leagueId": "ita.1",
+     "leagueFa": "سری آ",
+     "time": "۲۳:۱۵",
+     "timeISO": "2027-01-07T19:45:00Z",
+     "dateKey": "2027-01-07",
+     "coins": [
+      "icons/teams/114.png",
+      "icons/teams/2925.png"
+     ],
+     "home": {
+      "id": "114",
+      "name": "ناپولی",
+      "logo": "icons/teams/114.png"
+     },
+     "away": {
+      "id": "2925",
+      "name": "کالیاری",
+      "logo": "icons/teams/2925.png"
+     },
+     "pick": {
+      "type": "dc_home",
+      "label": "برد یا تساوی ناپولی",
+      "prob": 0.8455,
+      "confidence": 85,
+      "converted": true,
+      "reason": "برد مستقیم ناپولی فقط ۶۱٪ اطمینان داشت (زیر آستانهٔ ۶۵٪)؛ طبق قاعدهٔ مدل به «برد یا تساوی» تبدیل شد."
+     },
+     "score": {
+      "home": 1,
+      "away": 0
+     },
+     "probs": {
+      "home": 0.608,
+      "draw": 0.2375,
+      "away": 0.1545
+     },
+     "modelProbs": {
+      "home": 0.567,
+      "draw": 0.2629,
+      "away": 0.1701
+     },
+     "marketProbs": {
+      "home": 0.6695,
+      "draw": 0.1994,
+      "away": 0.1311
+     },
+     "overUnder": {
+      "line": 2.5,
+      "over": 0.4431,
+      "under": 0.5569,
+      "pick": "زیر ۲٫۵ گل"
+     },
+     "btts": {
+      "yes": 0.3822,
+      "no": 0.6178,
+      "pick": "نه"
+     },
+     "expectedGoals": {
+      "home": 1.49,
+      "away": 0.68
+     },
+     "form": {
+      "home": "DLDWL",
+      "away": "LDLLL"
+     },
+     "standings": {
+      "home": {
+       "rank": 10,
+       "pts": 21,
+       "gp": 16,
+       "gf": 22,
+       "ga": 18,
+       "w": 5,
+       "d": 6,
+       "l": 5
+      },
+      "away": {
+       "rank": 13,
+       "pts": 17,
+       "gp": 16,
+       "gf": 11,
+       "ga": 22,
+       "w": 5,
+       "d": 2,
+       "l": 9
+      }
+     },
+     "basis": "market",
+     "marketTotalLine": 2.5,
+     "line": "سری آ • برد یا تساوی ناپولی ۸۵٪ • نتیجه ۱-۰ • زیر ۲٫۵ گل • گل هر دو: نه",
+     "analysis": "ناپولی با ۲۱ امتیاز از ۱۶ بازی (رتبهٔ ۱۰، ۲۲ گل زده و ۱۸ خورده) میزبان کالیاری (۱۷ امتیاز، رتبهٔ ۱۳) است؛ فرم پنج بازی اخیر: ناپولی DLDWL و کالیاری LDLLL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۶۷٪، ۲۰٪ و ۱۳٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی ناپولی» با اطمینان ۸۵٪.",
+     "kind": "live",
+     "done": false
+    },
+    {
+     "id": "401879170",
+     "title": "منچستریونایتد – نیوکاسل یونایتد",
+     "leagueId": "eng.1",
+     "leagueFa": "لیگ برتر انگلیس",
+     "time": "۲۳:۳۰",
+     "timeISO": "2027-01-07T20:00:00Z",
+     "dateKey": "2027-01-07",
+     "coins": [
+      "icons/teams/360.png",
+      "icons/teams/361.png"
+     ],
+     "home": {
+      "id": "360",
+      "name": "منچستریونایتد",
+      "logo": "icons/teams/360.png"
+     },
+     "away": {
+      "id": "361",
+      "name": "نیوکاسل یونایتد",
+      "logo": "icons/teams/361.png"
+     },
+     "pick": {
+      "type": "dc_home",
+      "label": "برد یا تساوی منچستریونایتد",
+      "prob": 0.657,
+      "confidence": 66,
+      "converted": true,
+      "reason": "برد مستقیم منچستریونایتد فقط ۴۲٪ اطمینان داشت (زیر آستانهٔ ۶۵٪)؛ طبق قاعدهٔ مدل به «برد یا تساوی» تبدیل شد."
+     },
+     "score": {
+      "home": 1,
+      "away": 1
+     },
+     "probs": {
+      "home": 0.4163,
+      "draw": 0.2406,
+      "away": 0.343
+     },
+     "modelProbs": {
+      "home": 0.3796,
+      "draw": 0.2335,
+      "away": 0.3869
+     },
+     "marketProbs": {
+      "home": 0.4713,
+      "draw": 0.2514,
+      "away": 0.2773
+     },
+     "overUnder": {
+      "line": 2.5,
+      "over": 0.624,
+      "under": 0.376,
+      "pick": "بالای ۲٫۵ گل"
+     },
+     "btts": {
+      "yes": 0.64,
+      "no": 0.36,
+      "pick": "بله"
+     },
+     "expectedGoals": {
+      "home": 1.6,
+      "away": 1.62
+     },
+     "form": {
+      "home": "WWLLD",
+      "away": "DLWWL"
+     },
+     "standings": {
+      "home": {
+       "rank": 15,
+       "pts": 17,
+       "gp": 18,
+       "gf": 25,
+       "ga": 35,
+       "w": 4,
+       "d": 5,
+       "l": 9
+      },
+      "away": {
+       "rank": 9,
+       "pts": 26,
+       "gp": 18,
+       "gf": 28,
+       "ga": 25,
+       "w": 7,
+       "d": 5,
+       "l": 6
+      }
+     },
+     "basis": "market",
+     "marketTotalLine": 3.5,
+     "line": "لیگ برتر انگلیس • برد یا تساوی منچستریونایتد ۶۶٪ • نتیجه ۱-۱ • بالای ۲٫۵ گل • گل هر دو: بله",
+     "analysis": "منچستریونایتد با ۱۷ امتیاز از ۱۸ بازی (رتبهٔ ۱۵، ۲۵ گل زده و ۳۵ خورده) میزبان نیوکاسل یونایتد (۲۶ امتیاز، رتبهٔ ۹) است؛ فرم پنج بازی اخیر: منچستریونایتد WWLLD و نیوکاسل یونایتد DLWWL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۴۷٪، ۲۵٪ و ۲۸٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی منچستریونایتد» با اطمینان ۶۶٪.",
+     "kind": "live",
+     "done": false
+    }
+   ]
   }
  ],
  "mix": [
+  {
+   "id": "401874787",
+   "gameId": "401874787",
+   "pick": "برد یا تساوی ناپولی",
+   "confidence": 85,
+   "prob": 0.8455,
+   "line": "ناپولی – کالیاری • پنجشنبه ۲۳:۱۵",
+   "coins": [
+    "icons/teams/114.png",
+    "icons/teams/2925.png"
+   ],
+   "leagueFa": "سری آ",
+   "leagueId": "ita.1"
+  },
   {
    "id": "401876361",
    "gameId": "401876361",
    "pick": "برد یا تساوی تولوز",
    "confidence": 84,
    "prob": 0.8388,
-   "line": "تولوز – آنژه • فردا ۲۳:۳۰",
+   "line": "تولوز – آنژه • امروز ۲۳:۳۰",
    "coins": [
     "icons/teams/179.png",
     "icons/teams/7868.png"
@@ -5411,75 +5724,126 @@
    "pick": "برد یا تساوی برایتون",
    "confidence": 83,
    "prob": 0.8309,
-   "line": "برایتون – منچستریونایتد • فردا ۱۶:۰۰",
+   "line": "برایتون – منچستریونایتد • امروز ۱۶:۰۰",
    "coins": [
     "icons/teams/331.png",
     "icons/teams/360.png"
    ],
    "leagueFa": "لیگ برتر انگلیس",
    "leagueId": "eng.1"
-  },
-  {
-   "id": "401882749",
-   "gameId": "401882749",
-   "pick": "برد رئال مادرید",
-   "confidence": 83,
-   "prob": 0.8307,
-   "line": "رئال مادرید – ختافه • یکشنبه ۱۸:۴۵",
-   "coins": [
-    "icons/teams/86.png",
-    "icons/teams/2922.png"
-   ],
-   "leagueFa": "لالیگا",
-   "leagueId": "esp.1"
   }
  ],
  "mixMeta": {
   "maxLegs": 3,
   "target": 82,
-  "combined": 0.579,
+  "combined": 0.5893,
   "meetsTarget": true,
   "legsBelowTarget": 0
  },
- "record": null,
- "record7": {
-  "label": "۷ روز اخیر",
-  "total": 7,
+ "record": {
+  "label": "دیروز",
+  "dateKey": "2027-01-01",
+  "dateFa": "۱۱ دی",
+  "backtest": false,
+  "total": 1,
   "outcome": {
    "hits": 1,
-   "total": 7,
-   "share": 14
+   "total": 1,
+   "share": 100
   },
   "pick": {
-   "hits": 5,
-   "total": 7,
-   "share": 71
+   "hits": 1,
+   "total": 1,
+   "share": 100
   },
   "exact": {
    "hits": 0,
-   "total": 7,
+   "total": 1,
+   "share": 0
+  }
+ },
+ "record7": {
+  "label": "۷ روز اخیر",
+  "total": 8,
+  "outcome": {
+   "hits": 2,
+   "total": 8,
+   "share": 25
+  },
+  "pick": {
+   "hits": 6,
+   "total": 8,
+   "share": 75
+  },
+  "exact": {
+   "hits": 0,
+   "total": 8,
    "share": 0
   }
  },
  "recordAll": {
   "label": "کل",
-  "total": 7,
+  "total": 8,
   "outcome": {
-   "hits": 1,
-   "total": 7,
-   "share": 14
+   "hits": 2,
+   "total": 8,
+   "share": 25
   },
   "pick": {
-   "hits": 5,
-   "total": 7,
-   "share": 71
+   "hits": 6,
+   "total": 8,
+   "share": 75
   },
   "exact": {
    "hits": 0,
-   "total": 7,
+   "total": 8,
    "share": 0
   }
  },
- "yesterday": null,
+ "yesterday": {
+  "key": "2027-01-01",
+  "label": "دیروز",
+  "dateFa": "۱۱ دی",
+  "weekday": "جمعه",
+  "matches": [
+   {
+    "id": "401879182",
+    "title": "لیدز یونایتد – اورتون",
+    "leagueId": "eng.1",
+    "leagueFa": "لیگ برتر انگلیس",
+    "time": "۲۳:۳۰",
+    "timeISO": "2027-01-01T20:00:00Z",
+    "dateKey": "2027-01-01",
+    "coins": [
+     "icons/teams/357.png",
+     "icons/teams/368.png"
+    ],
+    "pick": {
+     "type": "dc_home",
+     "label": "برد یا تساوی لیدز یونایتد",
+     "prob": 0.8279,
+     "confidence": 83,
+     "converted": true,
+     "reason": "برد مستقیم لیدز یونایتد فقط ۵۸٪ اطمینان داشت (زیر آستانهٔ ۶۵٪)؛ طبق قاعدهٔ مدل به «برد یا تساوی» تبدیل شد."
+    },
+    "predScore": {
+     "home": 1,
+     "away": 0
+    },
+    "finalScore": {
+     "home": 3,
+     "away": 1
+    },
+    "eval": {
+     "outcomeHit": true,
+     "pickHit": true,
+     "exactHit": false
+    },
+    "basis": "market",
+    "analysis": "لیدز یونایتد با ۳۰ امتیاز از ۱۸ بازی (رتبهٔ ۵، ۲۷ گل زده و ۱۴ خورده) میزبان اورتون (۱۹ امتیاز، رتبهٔ ۱۴) است؛ فرم پنج بازی اخیر: لیدز یونایتد WLWDW و اورتون DLLWL. شاخص بازار شانس برد خانگی، تساوی و برد مهمان را ۵۲٪، ۲۷٪ و ۲۱٪ می‌بیند؛ عدد نهایی با ترکیب ۶۰٪ مدل + ۴۰٪ بازار به دست آمده. انتخاب اصلی مدل: «برد یا تساوی لیدز یونایتد» با اطمینان ۸۳٪.",
+    "kind": "live"
+   }
+  ]
+ },
  "noGames": false
 }
