@@ -1,13 +1,13 @@
 {
  "meta": {
-  "readAt": "2027-01-01T23:05:10Z",
-  "readAtTehran": "2027-01-02 02:35",
+  "readAt": "2027-01-02T02:01:41Z",
+  "readAtTehran": "2027-01-02 05:31",
   "todayKey": "2027-01-02",
   "todayFa": "۱۲ دی",
   "todayWeekday": "شنبه",
   "modelVersion": "1.0",
   "source": "داده‌های زندهٔ بازی‌ها • مدل آماری ۶۰٪ + شاخص بازار ۴۰٪",
-  "newLive": 3,
+  "newLive": 0,
   "backtested": 0,
   "fetchErrors": [],
   "windowDays": 5
